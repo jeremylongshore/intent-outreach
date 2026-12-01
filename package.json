@@ -42,10 +42,10 @@
     "contracts:check": "tsx scripts/export-contracts.ts --check"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.108",
+    "@ai-sdk/anthropic": "^4.0.111",
     "@intent-outreach/deal-math": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "ai": "^7.0.181",
+    "ai": "^7.0.184",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -63,9 +63,9 @@
     "vitest": "^5.1.1"
   },
   "optionalDependencies": {
-    "@ai-sdk/openai": "^4.0.123",
-    "@ai-sdk/openai-compatible": "^3.0.94",
-    "@ai-sdk/xai": "^5.0.50"
+    "@ai-sdk/openai": "^4.0.125",
+    "@ai-sdk/openai-compatible": "^3.0.96",
+    "@ai-sdk/xai": "^5.0.52"
   },
   "engines": {
     "node": ">=22.16.0"
