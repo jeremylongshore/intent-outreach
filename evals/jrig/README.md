@@ -1,13 +1,16 @@
 # J-Rig evaluation of Intent Outreach
 
-The behavioral task is `io-k3l`; the evaluation spec remains a draft on PR #114 (superseding PR #41).
+The behavioral task is `io-k3l`. The harness and evaluation spec merged to `main` in PR #114
+(2026-11-24, superseding PR #41) at the owner's request, as test and eval code only. Merging did not
+qualify the workflow: the decision below still stands and `io-k3l` remains open.
 The current skill delegates to three phase agents and pauses for human decisions.
 A completion that describes those steps, or a run that exercises only preflight,
 cannot establish a Tier 3B pass.
 
 ## Current decision — 2026-10-21
 
-**Qualification rejected; PR #114 remains draft and `io-k3l` remains open.**
+**Qualification rejected; `io-k3l` remains open.** (At the time of this decision PR #114 was a draft;
+it has since merged without changing this verdict.)
 [The seven-layer decision](qualification-decision-2026-10-20.json) records two
 complete original ten-case initial batches on identical runtime source, spec,
 pinned CLI, M2.7-highspeed judge, medium reasoning and original deadlines.
