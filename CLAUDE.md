@@ -148,6 +148,13 @@ matches no contact. Do not add a persistence path that skips it.
 pnpm install --frozen-lockfile
 pnpm run typecheck                 # tsc --noEmit (also the storage invariant gate)
 pnpm test                          # vitest
+pnpm exec vitest run tests/store.test.ts -t "<name>"   # one file / one test
+pnpm run lint                      # biome lint (CI)
+pnpm run test:e2e                  # MCP + CLI end-to-end (CI job `e2e`)
+pnpm run test:architecture         # import-boundary rules (e.g. deal-math purity)
+pnpm run audit:gate                # fails on high/critical prod advisories (CI job `security`)
+pnpm run contracts:check           # exported JSON contracts match the zod schemas
+pnpm run mutation                  # Stryker (separate workflow)
 pnpm run bundle                    # → bundle/cli.mjs + bundle/server.mjs: what ships; commit them (CI checks freshness)
 pnpm run build                     # tsc → dist/ + prompts copy; a CI build check only, nothing ships from dist/
 pnpm run mcp                       # run the MCP server on stdio (tsx)
@@ -159,6 +166,15 @@ pnpm run evals:promote --provider <p> --model <id>   # approve a model (keyed, c
 Any change under `pipeline_core/`, `mcp/` or `cli.ts` needs `pnpm run bundle` and the rebuilt `bundle/`
 committed. Stack: TypeScript/Node (ESM), zod, Vercel AI SDK (`ai` + `@ai-sdk/*`),
 `@modelcontextprotocol/sdk`, esbuild, vitest. Runtime rationale: `000-docs/017-AT-DECR` (D5).
+
+Required checks on `main`: `build-test`, `invariants`, `e2e`, `security`, `analyze (javascript-typescript)`.
+Merge only with `safe-merge jeremylongshore/intent-outreach <PR> --squash` (the repo is enrolled).
+Dependency changes: pnpm `overrides` live in `pnpm-workspace.yaml`, not `package.json`, and do not reach
+peer dependencies (make the package a direct devDependency instead). Tests that compare against a clock must
+inject it; a fixed date plus a TTL turns into a test that fails on a calendar date.
+
+J-Rig behavioral evaluation of the bundled MCP workflow lives in `evals/jrig/` (see its README); it is test
+and eval code only, and qualification of the workflow is still open.
 
 ## Docs & conventions
 
@@ -179,4 +195,5 @@ Key current docs: `017-AT-DECR` (rebuild decision record), `018-DR-LAND` (connec
 
 This repo follows the Intent Solutions testing SOP (vendored `@intentsolutions/audit-harness` in
 `.audit-harness/`, CLI at `scripts/audit-harness`). Run `scripts/audit-harness verify`; re-pin with
-`scripts/audit-harness init` after reviewed edits to governed files.
+`scripts/audit-harness init` after reviewed edits to governed files. `.harness-hash` pins every workflow,
+`package.json`, `stryker.conf.json` and `vitest.config.ts`, so any dependency bump needs a re-pin.
