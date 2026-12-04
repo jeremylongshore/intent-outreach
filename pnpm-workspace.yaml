@@ -6,6 +6,8 @@ onlyBuiltDependencies:
   - esbuild
 
 # Security floors for transitive deps whose parents have not yet raised their own
-# ranges (GHSA-27r3-jxmh-p828 via @modelcontextprotocol/sdk > express).
+# ranges (GHSA-27r3-jxmh-p828 via @modelcontextprotocol/sdk > express;
+# GHSA-ghv9-86vm-4v8m via @modelcontextprotocol/sdk and execa > cross-spawn).
 overrides:
   body-parser@>=2.0.0 <2.4.0: ^2.4.0
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
