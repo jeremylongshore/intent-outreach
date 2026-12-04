@@ -105,6 +105,8 @@ Use the actual grounded score and content. A one-contact task still returns the 
 - **angles[]**
 - **messages[]** — `{ contactKey, channel, subject?, body, cta }`. Use the supplied normalized
   contact's exact `email` as `contactKey`, or `name@leadDomain` when the contact has no email.
+  That fallback is an internal key, never a recipient address: do not write it into a draft body
+  or describe it as the contact's email.
   An enrichment's `verifiedEmail` is not a substitute for a missing `contacts[].email`; return an
   incomplete-contact-handoff error rather than inventing or changing the supplied contact identity.
   The orchestrator passes these messages to

@@ -55,6 +55,8 @@ can make a valid draft address fail its contact foreign key.
 
 `contactKey` is the supplied contact's exact email, or `name@leadDomain` when it has
 no email. An enrichment's email does not independently satisfy that foreign key.
+The `name@leadDomain` form is an internal key only: it is never a deliverable address, and a
+report must show such a contact's email as unknown.
 The save validator must continue rejecting unmatched keys; it must not infer a
 recipient or alter the reviewed draft. This handoff revision requires fresh workflow
 qualification; it does not upgrade earlier failed evaluation receipts.

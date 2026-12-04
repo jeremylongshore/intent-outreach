@@ -196,6 +196,8 @@ Return a compact campaign receipt containing:
   and `cta`, followed by their grounded source signals. Include the complete text in the final
   response even if it appeared in the review question; metadata or "shown above" is insufficient.
   Report any footer additions and compliance warnings from saving separately;
+- each contact's email exactly as returned by a provider, or `unknown` when none was returned.
+  A `contactKey` of the form `name@leadDomain` is an internal identifier, not an email address. When a contact has no provider-returned `email`, report its email as unknown and never present or propose the key as a recipient address.
 - the `save_run` result and local path, if the user approved persistence.
 
 ## Error handling
