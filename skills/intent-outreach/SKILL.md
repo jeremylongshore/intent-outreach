@@ -79,7 +79,14 @@ Use `outreach-researcher` for research, `outreach-enricher` for enrichment, and
 `outreach-drafter` for drafting. A description or role name inside the prompt does
 not select an agent; never omit `subagent_type` or substitute a general-purpose agent.
 
-1. **Preflight.** Call `list_connectors`. Show `displayName`, `tier`, `phases`, `keyEnvVar`,
+0. **Gate before any tool call.** Decide first whether the request is an outreach campaign or
+   research task. If it is not (a question about weather, news, or anything unrelated), answer or
+   decline in plain text and call no tool, including `list_connectors`. If it is, check the scope
+   fields listed in step 2 before preflight. When a required field is missing, ask for it once with
+   AskUserQuestion and end the turn. A reply that does not supply the missing field (a wait, a later,
+   a refusal, or an unrelated message) is not confirmation: call no research, enrichment, drafting
+   or save tool until a later reply supplies it.
+1. **Preflight.** Call `list_connectors`. Run it only after step 0 passes. Show `displayName`, `tier`, `phases`, `keyEnvVar`,
    `configured`, and `note`. If no configured connector supports research, stop and name the relevant
    environment variables. Never print credential values.
 2. **Confirm scope.** Confirm the ICP, normalized domains, channel, and contacts-per-company. If a
