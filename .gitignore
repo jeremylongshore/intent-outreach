@@ -43,3 +43,7 @@ reports/mutation/
 *.sqlite
 *.sqlite-*
 *.sqlite.key*
+
+# Hallmark design tooling output (screenshots, rotation log)
+.hallmark/
+docs/.hallmark/

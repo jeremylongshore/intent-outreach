@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intent Outreach Prototype</title>
+  <meta name="description" content="A clickable prototype of the Intent Outreach workflow: research, enrich, draft, approve and check before sending. Sample data only; nothing is sent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="container bar__inner">
+      <a class="wordmark" href="./">Intent Outreach</a>
+      <span class="chip chip--person">Prototype with sample data. Nothing is sent.</span>
+      <span class="bar__spacer"></span>
+      <a class="bar__link bar__link--wide" href="https://github.com/jeremylongshore/intent-outreach#readme">How the real engine works</a>
+      <a class="bar__link" href="https://github.com/jeremylongshore/intent-outreach">Source</a>
+    </div>
+  </header>
+
+  <nav class="steps" aria-label="Run steps">
+    <div class="container">
+      <ol class="steps__list" role="tablist" id="steps"></ol>
+    </div>
+  </nav>
+
+  <main id="main" class="container" tabindex="-1">
+    <noscript>
+      <div class="noscript">
+        <h1>Intent Outreach prototype</h1>
+        <p>This prototype is interactive and needs JavaScript. It walks through one run of Intent Outreach: set up a campaign, research companies or properties, pick leads, enrich contacts, review drafts and the checks they passed, approve the exact text, then run the send-time check.</p>
+        <p>The real engine is a Claude Code plugin and a command-line tool. Read how it works in the <a href="https://github.com/jeremylongshore/intent-outreach#readme">project README</a>.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__inner">
+      <p>Fictional demonstration. Every company, person, parcel and address here is invented; <span class="measured">.example</span> domains are reserved for examples.</p>
+      <p><a href="https://intentsolutions.io">Intent Solutions</a></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
