@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Intent Outreach. Research, enrich, draft. You approve every message.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecfdf5"/></linearGradient>
+    <radialGradient id="glow" cx="0.12" cy="0.08" r="0.55"><stop offset="0" stop-color="#10b981" stop-opacity="0.20"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="340" fill="url(#bg)"/>
+  <rect width="1200" height="340" fill="url(#glow)"/>
+  <text x="80" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="66" font-weight="800" fill="#0f172a" letter-spacing="-1.5">Intent Outreach</text>
+  <rect x="84" y="142" width="134" height="5" rx="2.5" fill="#047857"/>
+  <text x="84" y="198" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#047857">Outbound you can stand behind.</text>
+  <text x="84" y="232" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#475569">Research, enrich and draft on your machine, with your keys. A person approves every message.</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="700">
+    <rect x="84" y="278" width="150" height="42" rx="21" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="159" y="305" text-anchor="middle" fill="#065f46">RESEARCH</text>
+    <text x="250" y="306" text-anchor="middle" fill="#059669" font-size="22">&#8594;</text>
+    <rect x="266" y="278" width="150" height="42" rx="21" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="341" y="305" text-anchor="middle" fill="#065f46">ENRICH</text>
+    <text x="432" y="306" text-anchor="middle" fill="#059669" font-size="22">&#8594;</text>
+    <rect x="448" y="278" width="150" height="42" rx="21" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="523" y="305" text-anchor="middle" fill="#065f46">DRAFT</text>
+    <text x="614" y="306" text-anchor="middle" fill="#059669" font-size="22">&#8594;</text>
+    <rect x="630" y="278" width="170" height="42" rx="21" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="715" y="305" text-anchor="middle" fill="#065f46">YOU APPROVE</text>
+  </g>
+  <text x="836" y="305" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#64748b">never sends · local only · BYO keys</text>
+</svg>
