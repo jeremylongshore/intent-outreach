@@ -93,7 +93,7 @@ table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 th { text-align: left; font-weight: 500; color: var(--color-muted); padding: var(--space-xs) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); white-space: nowrap; }
 td { padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
-tbody tr.is-selected { background: var(--color-paper-3); box-shadow: inset 2px 0 0 var(--color-accent); }
+tbody tr.is-selected { background: color-mix(in oklab, var(--color-accent) 9%, var(--color-paper-3)); }
 tbody tr.is-blocked td { color: var(--color-muted); }
 tbody tr.is-error { background: var(--color-bad-soft); }
 tr.row-btn { cursor: pointer; }
@@ -128,7 +128,7 @@ mark.flag { background: var(--color-bad-soft); color: var(--color-bad); outline:
 .list { list-style: none; margin: 0; padding: 0; }
 .list button { display: grid; gap: var(--space-3xs); width: 100%; text-align: left; padding: var(--space-sm) var(--space-md); border: 0; border-bottom: var(--rule-hair) solid var(--color-rule); background: none; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
 .list button:hover { background: var(--color-paper); }
-.list button[aria-current="true"] { background: var(--color-paper-3); box-shadow: inset 2px 0 0 var(--color-accent); }
+.list button[aria-current="true"] { background: color-mix(in oklab, var(--color-accent) 9%, var(--color-paper-3)); }
 .list li:last-child button { border-bottom: 0; }
 .list__group { padding: var(--space-xs) var(--space-md); font-size: var(--text-xs); color: var(--color-muted); border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper); }
 
