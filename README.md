@@ -9,6 +9,7 @@
 
 <p align="center">
   <strong>Outbound prospecting that researches, enriches and drafts, then stops and waits for you.</strong><br>
+  For any business that sells to other companies, with real estate built in and room for your industry.<br>
   A Claude Code plugin and a CLI. It runs on your machine, with your own data-provider and model keys.<br>
   It drafts and records. <strong>It never sends a message.</strong>
 </p>
@@ -24,6 +25,8 @@
 
 <p align="center">
   <a href="#getting-started"><strong>Get started</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#who-its-for">Who it's for</a>
   &nbsp;·&nbsp;
   <a href="#how-a-run-works">How a run works</a>
   &nbsp;·&nbsp;
@@ -118,9 +121,15 @@ $ intent-outreach check-send --profile ./me.json < message.json
 
 Any non-zero exit means **do not send**.
 
-## Two kinds of campaign
+## Who it's for
 
-| | B2B prospecting | Residential property owners |
+**Anyone who sells to other businesses.** A software startup, an agency, a consultancy, a manufacturer or a services firm all use it the same way: describe who you sell to, list the companies, and it finds the right people and drafts the first message. Nothing in the B2B path is tied to one industry.
+
+**Real estate, fully built out.** Residential agents and investors get their own campaign type that drafts letters to owners of record, with the rules that work needs already in code.
+
+**Your industry, as a pack.** Industries with their own rules, such as insurance, mortgage, healthcare services or commercial real estate, plug in as a *rule pack*: its checks, prompts and draft rules, running over the same engine and the same safety chain. That is how real estate was added. Two packs ship today (`b2b-sdr` and `residential-re`); a commercial real estate pack is planned, not built. See [Adding a vertical pack](CLAUDE.md#adding-a-vertical-pack).
+
+| | Selling to companies (any industry) | Residential property owners |
 |---|---|---|
 | **Command** | `run --icp ... --domains a.com,b.com` | `property-run --icp ... --zips 32507` or `--parcels FIPS:APN` |
 | **Rule pack** | `b2b-sdr` (default) | `residential-re` |
@@ -128,7 +137,7 @@ Any non-zero exit means **do not send**.
 | **Default channel** | Email | Mail (a letter) |
 | **Extra rules** | Buyer-title ranking, voice rules | Service area, manual review for probate, divorce and pre-foreclosure, active-listing check, fair-housing language lint, license line on every letter |
 
-Also included: `inbound` drafts the first reply to a website inquiry behind the same suppression, consent and guard checks, and `monitor` watches ZIPs or parcels for sales, value, listing and distress changes and drafts only the changes.
+Also included, for any business: `inbound` drafts the first reply to a website inquiry behind the same suppression, consent and guard checks, and `monitor` watches ZIPs or parcels for sales, value, listing and distress changes and drafts only the changes.
 
 ## What it does *not* do (read this before you rely on it)
 
