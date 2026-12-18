@@ -21024,7 +21024,7 @@ var init_dist3 = __esm({
   }
 });
 
-// node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/index.js
+// node_modules/.pnpm/@ai-sdk+provider-utils@5.0.85_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/index.js
 function asArray(value) {
   return value === void 0 ? [] : Array.isArray(value) ? value : [value];
 }
@@ -22635,8 +22635,8 @@ async function safeParseJSON({ text: text2, schema }) {
     };
   }
 }
-function parseJsonEventStream({ stream, schema }) {
-  return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new EventSourceParserStream()).pipeThrough(new TransformStream({ async transform({ data }, controller) {
+function parseJsonEventStream({ stream, schema, maxEventSize = DEFAULT_MAX_EVENT_SIZE }) {
+  return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new EventSourceParserStream({ maxBufferSize: maxEventSize })).pipeThrough(new TransformStream({ async transform({ data }, controller) {
     if (data === "[DONE]") return;
     controller.enqueue(await safeParseJSON({
       text: data,
@@ -23409,9 +23409,9 @@ function stringifyWithBigIntAndCycles(value) {
     return value2;
   });
 }
-var textDecoder$1, WEBSOCKET_OPEN_STATE, btoa2, atob2, typedArrayTag, arrayBufferByteLength, marker$22, FETCH_FAILED_ERROR_MESSAGES, RETRYABLE_NETWORK_ERROR_CODES, VERSION, getOriginalFetch$3, deleteFromApi, imageMediaTypeSignatures, documentMediaTypeSignatures, audioMediaTypeSignaturesWithoutMp4, audioMediaTypeSignatures, videoMediaTypeSignatures, DEFAULT_SNIFF_BYTES, ID3_SCAN_BYTES, stripID3, topLevelSignatureTables, name$18, marker$19, symbol$19, DownloadError, BLOCKED_REQUEST_HEADERS, MAX_DOWNLOAD_REDIRECTS, REDIRECT_STATUS_CODES, SAFE_UNTRUSTED_FIRST_HOP_HEADERS, DEFAULT_MAX_DOWNLOAD_SIZE, EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL, createIdGenerator, generateId, getOriginalFetch$2, getFromApi, REASONING_LEVELS, DEFAULT_REASONING_BUDGET_PERCENTAGES, suspectProtoRx, suspectConstructorRx, ignoreOverride, defaultOptions, getDefaultOptions, parseCatchDef, integerDateParser, isJsonSchema7AllOfType, emojiRegex, zodPatterns, ALPHA_NUMERIC, primitiveMappings, asAnyOf, parseOptionalDef, parsePipelineDef, parseReadonlyDef, selectParser, getRelativePath, get$ref, addMeta, getRefs, zod3ToJsonSchema, schemaSymbol, getOriginalFetch$1, postMultipartStreamToApi, getOriginalFetch, postJsonToApi, postFormDataToApi, postToApi, telemetryRedaction, retryWithExponentialBackoff, DEFAULT_BINARY_FIELD_MIN_BYTES, QUOTE, BACKSLASH, EQUALS, COMMA, COLON, LEFT_BRACE, RIGHT_BRACE, LEFT_BRACKET, RIGHT_BRACKET, OUTSIDE, KEY, SKIP, BLOB, textDecoder, DEFAULT_MAX_JSON_LINE_BYTES, createJsonErrorResponseHandler, createEventSourceResponseHandler, createJsonResponseHandler, createJsonLinesResponseHandler, createBinaryResponseHandler, createBinaryStreamResponseHandler, createStatusCodeErrorResponseHandler, name2, marker2, symbol3, SerializationError, SPEECH_STREAM_START_FRAME_TYPE, SPEECH_STREAM_TEXT_DELTA_FRAME_TYPE, SPEECH_STREAM_TEXT_DONE_FRAME_TYPE, knownWarningTypes, StreamingToolCallArgumentState, StreamingToolCallTracker, TRANSCRIPTION_STREAM_START_FRAME_TYPE, TRANSCRIPTION_STREAM_AUDIO_DONE_FRAME_TYPE;
+var textDecoder$1, WEBSOCKET_OPEN_STATE, btoa2, atob2, typedArrayTag, arrayBufferByteLength, marker$22, FETCH_FAILED_ERROR_MESSAGES, RETRYABLE_NETWORK_ERROR_CODES, VERSION, getOriginalFetch$3, deleteFromApi, imageMediaTypeSignatures, documentMediaTypeSignatures, audioMediaTypeSignaturesWithoutMp4, audioMediaTypeSignatures, videoMediaTypeSignatures, DEFAULT_SNIFF_BYTES, ID3_SCAN_BYTES, stripID3, topLevelSignatureTables, name$18, marker$19, symbol$19, DownloadError, BLOCKED_REQUEST_HEADERS, MAX_DOWNLOAD_REDIRECTS, REDIRECT_STATUS_CODES, SAFE_UNTRUSTED_FIRST_HOP_HEADERS, DEFAULT_MAX_DOWNLOAD_SIZE, EMBEDDING_MODEL_MAX_INPUT_BYTES_PER_CALL, createIdGenerator, generateId, getOriginalFetch$2, getFromApi, REASONING_LEVELS, DEFAULT_REASONING_BUDGET_PERCENTAGES, suspectProtoRx, suspectConstructorRx, ignoreOverride, defaultOptions, getDefaultOptions, parseCatchDef, integerDateParser, isJsonSchema7AllOfType, emojiRegex, zodPatterns, ALPHA_NUMERIC, primitiveMappings, asAnyOf, parseOptionalDef, parsePipelineDef, parseReadonlyDef, selectParser, getRelativePath, get$ref, addMeta, getRefs, zod3ToJsonSchema, schemaSymbol, DEFAULT_MAX_EVENT_SIZE, getOriginalFetch$1, postMultipartStreamToApi, getOriginalFetch, postJsonToApi, postFormDataToApi, postToApi, telemetryRedaction, retryWithExponentialBackoff, DEFAULT_BINARY_FIELD_MIN_BYTES, QUOTE, BACKSLASH, EQUALS, COMMA, COLON, LEFT_BRACE, RIGHT_BRACE, LEFT_BRACKET, RIGHT_BRACKET, OUTSIDE, KEY, SKIP, BLOB, textDecoder, DEFAULT_MAX_JSON_LINE_BYTES, createJsonErrorResponseHandler, createEventSourceResponseHandler, createJsonResponseHandler, createJsonLinesResponseHandler, createBinaryResponseHandler, createBinaryStreamResponseHandler, createStatusCodeErrorResponseHandler, name2, marker2, symbol3, SerializationError, SPEECH_STREAM_START_FRAME_TYPE, SPEECH_STREAM_TEXT_DELTA_FRAME_TYPE, SPEECH_STREAM_TEXT_DONE_FRAME_TYPE, knownWarningTypes, StreamingToolCallArgumentState, StreamingToolCallTracker, TRANSCRIPTION_STREAM_START_FRAME_TYPE, TRANSCRIPTION_STREAM_AUDIO_DONE_FRAME_TYPE;
 var init_dist4 = __esm({
-  "node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/index.js"() {
+  "node_modules/.pnpm/@ai-sdk+provider-utils@5.0.85_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/index.js"() {
     init_dist();
     init_v4();
     init_core2();
@@ -23438,7 +23438,7 @@ var init_dist4 = __esm({
       "UND_ERR_BODY_TIMEOUT",
       "UND_ERR_CONNECT_TIMEOUT"
     ]);
-    VERSION = "5.0.83";
+    VERSION = "5.0.85";
     getOriginalFetch$3 = () => globalThis.fetch;
     deleteFromApi = async ({ url: url3, headers: headers9 = {}, failedResponseHandler, successfulResponseHandler, abortSignal, fetch: fetch2 = getOriginalFetch$3() }) => {
       try {
@@ -24274,6 +24274,7 @@ var init_dist4 = __esm({
       return combined;
     };
     schemaSymbol = /* @__PURE__ */ Symbol.for("vercel.ai.schema");
+    DEFAULT_MAX_EVENT_SIZE = 67108864;
     getOriginalFetch$1 = () => globalThis.fetch;
     postMultipartStreamToApi = async ({ url: url3, headers: headers9 = {}, parts, failedResponseHandler, successfulResponseHandler, abortSignal, fetch: fetch2 = getOriginalFetch$1() }) => {
       const boundary = `ai-sdk-multipart-${generateId()}`;
@@ -24502,7 +24503,7 @@ var init_dist4 = __esm({
         };
       }
     };
-    createEventSourceResponseHandler = (chunkSchema) => async ({ response, url: url3, requestBodyValues }) => {
+    createEventSourceResponseHandler = (chunkSchema, { maxEventSize } = {}) => async ({ response, url: url3, requestBodyValues }) => {
       const responseHeaders = extractResponseHeaders(response);
       if (response.body == null) throw new EmptyResponseBodyError({});
       return {
@@ -24515,7 +24516,8 @@ var init_dist4 = __esm({
             statusCode: response.status,
             responseHeaders
           }),
-          schema: chunkSchema
+          schema: chunkSchema,
+          maxEventSize
         })
       };
     };
@@ -25689,7 +25691,7 @@ var require_dist = __commonJS({
   }
 });
 
-// node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-decision/index.js
+// node_modules/.pnpm/@ai-sdk+provider-utils@5.0.85_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-decision/index.js
 function getTopLevelMediaType2(mediaType) {
   const slashIndex = mediaType.indexOf("/");
   return slashIndex === -1 ? mediaType : mediaType.substring(0, slashIndex);
@@ -26488,7 +26490,7 @@ async function safeParseJSON2({ text: text2, schema }) {
 }
 var suspectProtoRx2, suspectConstructorRx2, ignoreOverride2, defaultOptions2, getDefaultOptions2, parseCatchDef2, integerDateParser2, isJsonSchema7AllOfType2, emojiRegex2, zodPatterns2, ALPHA_NUMERIC2, primitiveMappings2, asAnyOf2, parseOptionalDef2, parsePipelineDef2, parseReadonlyDef2, selectParser2, getRelativePath2, get$ref2, addMeta2, getRefs2, zod3ToJsonSchema2, schemaSymbol2, DecisionLanguageModel;
 var init_experimental_decision = __esm({
-  "node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-decision/index.js"() {
+  "node_modules/.pnpm/@ai-sdk+provider-utils@5.0.85_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-decision/index.js"() {
     init_dist();
     init_dist3();
     init_v4();
@@ -26979,7 +26981,7 @@ var init_experimental_decision = __esm({
   }
 });
 
-// node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
+// node_modules/.pnpm/@ai-sdk+provider-utils@5.0.85_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js
 function getTopLevelMediaType3(mediaType) {
   const slashIndex = mediaType.indexOf("/");
   return slashIndex === -1 ? mediaType : mediaType.substring(0, slashIndex);
@@ -27804,7 +27806,7 @@ function sum(values) {
 }
 var suspectProtoRx3, suspectConstructorRx3, ignoreOverride3, defaultOptions3, getDefaultOptions3, parseCatchDef3, integerDateParser3, isJsonSchema7AllOfType3, emojiRegex3, zodPatterns3, ALPHA_NUMERIC3, primitiveMappings3, asAnyOf3, parseOptionalDef3, parsePipelineDef3, parseReadonlyDef3, selectParser3, getRelativePath3, get$ref3, addMeta3, getRefs3, zod3ToJsonSchema3, schemaSymbol3, formats, ExtractionLanguageModel;
 var init_experimental_extraction = __esm({
-  "node_modules/.pnpm/@ai-sdk+provider-utils@5.0.83_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js"() {
+  "node_modules/.pnpm/@ai-sdk+provider-utils@5.0.85_zod@4.6.7/node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js"() {
     init_dist();
     init_dist3();
     init_v4();
@@ -28302,7 +28304,7 @@ var init_experimental_extraction = __esm({
   }
 });
 
-// node_modules/.pnpm/@ai-sdk+anthropic@4.0.108_zod@4.6.7/node_modules/@ai-sdk/anthropic/dist/index.js
+// node_modules/.pnpm/@ai-sdk+anthropic@4.0.111_zod@4.6.7/node_modules/@ai-sdk/anthropic/dist/index.js
 var dist_exports = {};
 __export(dist_exports, {
   VERSION: () => VERSION4,
@@ -28910,7 +28912,7 @@ async function getInlineToolsFromPrompt(prompt) {
   }
   return inlineTools;
 }
-async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings: warnings2, cacheControlValidator, toolNameMapping, toolsetNames = {}, convertMediaPart, convertInlineTool }) {
+async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings: warnings2, cacheControlValidator, toolNameMapping, toolsetNames = {}, convertMediaPart, convertInlineTool, keepMidConversationSystemMessages = false }) {
   const betas = /* @__PURE__ */ new Set();
   const blocks = groupIntoBlocks(prompt);
   const validator = cacheControlValidator || new CacheControlValidator();
@@ -28957,7 +28959,8 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings: warni
           });
           const toolChanges = systemMessageOptions?.toolChanges ?? [];
           const content = [];
-          if (text2 !== "" || toolChanges.length === 0 && systemMessageOptions?.clearAt == null && systemMessageOptions?.effort == null) content.push({
+          const emitsText = text2 !== "" || toolChanges.length === 0 && systemMessageOptions?.clearAt == null && systemMessageOptions?.effort == null;
+          if (emitsText) content.push({
             type: "text",
             text: text2,
             cache_control: validator.getCacheControl(providerOptions, {
@@ -29002,6 +29005,15 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings: warni
             });
             toolChangeCount2++;
           }
+          const lastToolChange = content.at(-1);
+          const definesOwnCacheControl = lastToolChange?.type === "tool_addition" && lastToolChange.tool.type === "tool_definition" && "cache_control" in lastToolChange.tool.definition && lastToolChange.tool.definition.cache_control != null;
+          if (!emitsText && lastToolChange != null && !definesOwnCacheControl) {
+            const cacheControl = validator.getCacheControl(providerOptions, {
+              type: "system message",
+              canCache: true
+            });
+            if (cacheControl != null) lastToolChange.cache_control = cacheControl;
+          }
           if (content.length === 0 && systemMessageOptions?.clearAt == null && systemMessageOptions?.effort == null) continue;
           convertedMessages.push({
             content,
@@ -29013,7 +29025,7 @@ async function convertToAnthropicPrompt({ prompt, sendReasoning, warnings: warni
         }
         const toolChangeCount = convertedMessages.reduce((count, message) => count + message.toolChangeCount, 0);
         const hasInlineSystemOptions = convertedMessages.some((message) => message.clearAt != null || message.effort != null);
-        if (i === 0 || system == null && toolChangeCount === 0 && !hasInlineSystemOptions) {
+        if (i === 0 || !keepMidConversationSystemMessages && system == null && toolChangeCount === 0 && !hasInlineSystemOptions) {
           if (toolChangeCount > 0) warnings2.push({
             type: "other",
             message: "tool changes on the initial system message are not supported by Anthropic. Configure the initial tool set via the tools option instead. The tool changes have been ignored."
@@ -31048,7 +31060,7 @@ function forwardAnthropicContainerIdFromLastStep({ steps }) {
 }
 var anthropicErrorDataSchema, anthropicFailedResponseHandler, anthropicUploadFileResponseSchema, anthropicDeleteFileResponseSchema, AnthropicFiles, anthropicProviderOptions, onlyWithoutThinking, languageModelDefinitions, languageModelRows, listedLanguageModelEntries, unknownClaudeModel, unknownLegacyModel, unlistedModelFamilies, anthropicFallbackContentSchema, anthropicFallbackContentSchemaValidator, anthropicStopDetailsSchema, anthropicSafeguardResultSchema, anthropicToolCallCallerSchema, anthropicCitationSchema, anthropicMcpToolResultContentSchema, anthropicInputTransformationSchema, anthropicResponseSchema, anthropicChunkSchema, anthropicReasoningMetadataSchema, anthropicFilePartProviderOptions, anthropicSystemMessageProviderOptions, anthropicLanguageModelOptions, MAX_CACHE_BREAKPOINTS, CacheControlValidator, advisor_20260301ArgsSchema, advisor_20260301OutputSchema, advisor_20260301InputSchema, factory$13, advisor_20260301, computerToolset_20260801Members, computerToolset_20260801InputSchema, computerToolset_20260801ArgsSchema, factory$12, computerToolset_20260801, textEditor_20250728ArgsSchema, textEditor_20250728InputSchema, factory$11, textEditor_20250728, webSearch_20260318ArgsSchema, webSearch_20260318OutputSchema, webSearch_20260318InputSchema, factory$10, webSearch_20260318, webSearch_20260209ArgsSchema, webSearch_20260209OutputSchema, webSearch_20260209InputSchema, factory$9, webSearch_20260209, webSearch_20250305ArgsSchema, webSearch_20250305OutputSchema, webSearch_20250305InputSchema, factory$8, webSearch_20250305, webFetch_20260318ArgsSchema, webFetch_20260318OutputSchema, webFetch_20260318InputSchema, factory$7, webFetch_20260318, webFetch_20260209ArgsSchema, webFetch_20260209OutputSchema, webFetch_20260209InputSchema, factory$6, webFetch_20260209, webFetch_20250910ArgsSchema, webFetch_20250910OutputSchema, webFetch_20250910InputSchema, factory$5, webFetch_20250910, codeExecution_20250522OutputSchema, codeExecution_20250522InputSchema, factory$4, codeExecution_20250522, codeExecution_20250825OutputSchema, codeExecution_20250825InputSchema, factory$3, codeExecution_20250825, codeExecution_20260120OutputSchema, codeExecution_20260120InputSchema, factory$2, codeExecution_20260120, toolSearchRegex_20251119OutputSchema, toolSearchRegex_20251119InputSchema, factory$1, toolSearchRegex_20251119, SUPPORTED_STRING_FORMATS, DESCRIPTION_CONSTRAINT_KEYS, SCHEMA_MAP_KEYWORDS2, DATA_KEYWORDS, MAX_OPTIONAL_PROPERTIES, SUBSCHEMA_KEYWORDS, SUBSCHEMA_LIST_KEYWORDS, SUBSCHEMA_MAP_KEYWORDS, LEGACY_PROVIDER_OPTIONS_NAMES, TEXT_OR_THINKING_BLOCK_TYPES, AnthropicLanguageModel, anthropicBatchRequestIdPattern, anthropicBatchProviderOptionsSchema, anthropicBatchResponseZodSchema, anthropicBatchResponseSchema, anthropicBatchListResponseSchema, knownAnthropicBatchContentTypes, anthropicBatchResultSchema, anthropicBatchResultLineSchema, AnthropicBatch, bash_20241022InputSchema, bash_20241022_internal, bash_20250124InputSchema, bash_20250124_internal, computer_20241022InputSchema, computer_20241022, computer_20250124InputSchema, computer_20250124, computer_20251124InputSchema, computer_20251124, memory_20250818InputSchema, memory_20250818, textEditor_20241022InputSchema, textEditor_20241022, textEditor_20250124InputSchema, textEditor_20250124, textEditor_20250429InputSchema, textEditor_20250429, toolSearchBm25_20251119OutputSchema, toolSearchBm25_20251119InputSchema, factory, toolSearchBm25_20251119, anthropicTools, anthropicSkillResponseSchema, anthropicSkillVersionResponseSchema, AnthropicSkills, VERSION4, ANTHROPIC_API_URL, ANTHROPIC_API_VERSIONED_URL, anthropic;
 var init_dist5 = __esm({
-  "node_modules/.pnpm/@ai-sdk+anthropic@4.0.108_zod@4.6.7/node_modules/@ai-sdk/anthropic/dist/index.js"() {
+  "node_modules/.pnpm/@ai-sdk+anthropic@4.0.111_zod@4.6.7/node_modules/@ai-sdk/anthropic/dist/index.js"() {
     init_dist();
     init_dist4();
     init_experimental_decision();
@@ -31199,6 +31211,7 @@ var init_dist5 = __esm({
       thread: { description: "Create or continue a short-lived message thread." },
       sendReasoning: { description: "Whether to send reasoning to the model." },
       includePings: { description: "Include transient ping events in streams." },
+      midConversationSystemMessages: { description: "Keep later system messages in the conversation." },
       structuredOutputMode: { description: "How structured outputs are generated." },
       thinking: { description: "Extended thinking configuration." },
       disableParallelToolUse: { description: "Use at most one tool per response." },
@@ -32681,6 +32694,15 @@ var init_dist5 = __esm({
       /** Emit typed streaming heartbeat parts. Disabled by default. */
       includePings: external_exports.boolean().optional(),
       /**
+      * Keep a system message that follows user or assistant messages in the
+      * `messages` array, even when no system message comes before it. By
+      * default the first system message becomes the top-level `system`
+      * prompt wherever it appears, which models without mid-conversation
+      * system message support require. Enable this only for models that
+      * support mid-conversation system messages.
+      */
+      midConversationSystemMessages: external_exports.boolean().optional(),
+      /**
       * Configuration for enabling Claude's extended thinking.
       *
       * When enabled, responses include thinking content blocks showing Claude's thinking process before the final answer.
@@ -33814,6 +33836,7 @@ var init_dist5 = __esm({
           toolNameMapping,
           toolsetNames,
           convertMediaPart: config2.convertMediaPart,
+          keepMidConversationSystemMessages: anthropicOptions?.midConversationSystemMessages ?? false,
           convertInlineTool: async (tool2) => {
             const { tools: definitions, toolWarnings: toolWarnings2, betas: betas2 } = await prepareTools2({
               tools: [tool2],
@@ -36356,14 +36379,14 @@ var init_dist5 = __esm({
         };
       }
     };
-    VERSION4 = "4.0.108";
+    VERSION4 = "4.0.111";
     ANTHROPIC_API_URL = "https://api.anthropic.com";
     ANTHROPIC_API_VERSIONED_URL = `${ANTHROPIC_API_URL}/v1`;
     anthropic = createAnthropic();
   }
 });
 
-// node_modules/.pnpm/@ai-sdk+openai@4.0.123_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js
+// node_modules/.pnpm/@ai-sdk+openai@4.0.125_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js
 var dist_exports2 = {};
 __export(dist_exports2, {
   Experimental_OpenAIRealtimeModel: () => OpenAIRealtimeModel,
@@ -39514,6 +39537,22 @@ function convertOpenAIBatchStatus(batch) {
     ...expiresAt != null ? { expiresAt } : {}
   };
 }
+function convertOpenAIBatchStatusWithFileMetadata(batch) {
+  const fileMetadata = convertOpenAIBatchFileMetadata(batch);
+  return {
+    ...convertOpenAIBatchStatus(batch),
+    ...fileMetadata != null ? { providerMetadata: { openai: fileMetadata } } : {}
+  };
+}
+function convertOpenAIBatchFileMetadata(batch) {
+  const outputFileId = batch.output_file_id || void 0;
+  const errorFileId = batch.error_file_id || void 0;
+  if (outputFileId == null && errorFileId == null) return;
+  return {
+    ...outputFileId != null ? { outputFileId } : {},
+    ...errorFileId != null ? { errorFileId } : {}
+  };
+}
 function mapOpenAIBatchStatus(rawStatus) {
   switch (rawStatus) {
     case "completed":
@@ -40826,9 +40865,9 @@ function createOpenAI(options = {}) {
   provider.tools = openaiTools;
   return provider;
 }
-var openaiErrorDataSchema, openaiErrorDataSchemaValidator, openaiFailedResponseHandler, openaiDecisionModelOptions, probability, responseSchema, DecisionOpenAIModel, SUPPORTED_PROVIDER_OPTIONS, INPUT_JSON_MAX_DEPTH, INPUT_JSON_MAX_VALUES, INPUT_JSON_MAX_BYTES, openaiProviderOptions, atReasoningEffortNone, exceptSearchPreviewChat, logprobsAtReasoningEffortNoneInChat, logprobsNotWhileReasoningInChat, openaiLanguageModelRows, openaiListedLanguageModelEntries, openaiLanguageModelEntries, unknownModel, unknownReasoningModelEntry, unknownModelEntry, openaiEmbeddingModelEntries, gptImageSizes, customImageSizes, openaiImageModelEntries, imageModelAliases, defaultTranscriptionRequestConfig, openaiTranscriptionModelEntries, transcriptionSnapshotModelIds, openaiSpeechTranslationModelEntries, openaiSpeechModelEntries, liveModelEntry, realtimeModelEntry, realtimeModelEntries, openaiLiveRealtimeCapabilities, openaiModelCatalog, allOpenAIReasoningEfforts, openaiLanguageModelChatOptions, openaiChatMessageProviderOptions, openaiChatResponseSchema, openaiChatChunkSchema, OpenAIChatLanguageModel, openaiCompletionResponseSchema, openaiCompletionChunkSchema, openaiLanguageModelCompletionOptions, OpenAICompletionLanguageModel, openaiEmbeddingModelOptions, openaiTextEmbeddingResponseSchema, OpenAIEmbeddingModel, openaiFilesResponseSchema, openaiFileDeleteResponseSchema, openaiFilesOptionsSchema, OpenAIFiles, openaiImageResponseSchema, baseImageModelOptionsObject, openaiImageModelGenerationOptionsShape, openaiImageModelGenerationOptions, openaiImageModelEditOptionsShape, openaiImageModelEditOptions, OpenAIImageModel, applyPatchInputSchema, applyPatchOutputSchema, applyPatch, codeInterpreterInputSchema, codeInterpreterOutputSchema, codeInterpreterArgsSchema, codeInterpreterToolFactory, codeInterpreter, safetyCheckSchema, computerActionSchema, computerInputSchema, computerOutputSchema, computerToolFactory, computer, customArgsSchema, customInputSchema, customToolFactory, customTool, comparisonFilterSchema, cachedCompoundFilterSchema, compoundFilterSchema, fileSearchArgsSchema, fileSearchOutputSchema, fileSearch, imageGenerationArgsSchema, imageGenerationInputSchema, imageGenerationOutputSchema, imageGenerationToolFactory, imageGeneration, localShellInputSchema, localShellOutputSchema, localShell, shellInputSchema, shellOutputSchema, shellSkillsSchema, shellArgsSchema, shell, toolSearchArgsSchema, toolSearchInputSchema, toolSearchOutputSchema, toolSearchToolFactory, toolSearch2, webSearchArgsSchema, webSearchInputSchema, webSearchOutputSchema, webSearchToolFactory, webSearch, webSearchPreviewArgsSchema, webSearchPreviewInputSchema, webSearchPreviewOutputSchema, webSearchPreview, cachedJsonValueSchema$1, jsonValueSchema$12, mcpArgsSchema, mcpInputSchema, mcpOutputSchema, mcpToolFactory, mcp, programmaticToolCallingInputSchema, programmaticToolCallingOutputSchema, programmaticToolCallingFactory, programmaticToolCalling, openaiTools, cachedJsonValueSchema, jsonValueSchema2, jsonObjectSchema2, openaiResponsesInputTransformationSchema, openaiResponsesPromptCacheDiagnosticsSchema, openaiResponsesUsageSchema, openaiResponsesComputerSafetyCheckSchema, openaiResponsesComputerActionSchema, openaiResponsesComputerCallSchema, openaiResponsesToolCallerSchema, openaiResponsesProgramSchema, openaiResponsesProgramOutputSchema, openaiResponsesLocalShellCallSchema, openaiResponsesNestedErrorChunkSchema, openaiResponsesErrorChunkSchema, openaiResponsesModeledChunkTypes, openaiResponsesModeledOutputItemTypes, openaiResponsesChunkSchema, openaiResponsesResponseSchema, openaiResponsesTextFormatSchema, openaiLanguageModelResponsesOptionsSchema, openaiResponsesSystemMessageOptionsSchema, openaiResponsesToolResultOptionsSchema, parallelToolName, recipientNamePrefix, openaiResponsesReasoningProviderOptionsSchema, openaiResponsesSupportedUrls, OpenAIResponsesLanguageModel, openaiBatchEndpoint, openaiBatchInputFileDefaultExpiresAfterSeconds, openaiBatchProviderOptionsSchema, openaiBatchResponseZodSchema, openaiBatchResponseSchema, openaiBatchResultLineSchema, openaiBatchListResponseSchema, OpenAIBatch, openAIBatchConvertibleProviderToolIds, serverEventSelectorSchema, openaiRealtimeModelLiveOptionsSchema, audioFormatSchema, sessionSchema, startedSessionSchema, usageSchema, transcriptFields, acknowledgmentFields, appendAcknowledgmentFields, serverEventSchema, knownTypes, envelopeSchema, webRTCSessionSchema, OpenAIRealtimeModelLive, OpenAIRealtimeModel, openaiSpeechModelOptionsShape, openaiSpeechModelOptionsSchema, OpenAISpeechModel, openaiTranscriptionResponseSchema, openAITranscriptionModelOptionsShape, openAITranscriptionModelOptions, languageMap, OpenAITranscriptionModel, openAISpeechTranslationModelOptions, OpenAISpeechTranslationModel, openaiSkillResponseSchema, OpenAISkills, VERSION5, openai;
+var openaiErrorDataSchema, openaiErrorDataSchemaValidator, openaiFailedResponseHandler, openaiDecisionModelOptions, probability, responseSchema, DecisionOpenAIModel, SUPPORTED_PROVIDER_OPTIONS, INPUT_JSON_MAX_DEPTH, INPUT_JSON_MAX_VALUES, INPUT_JSON_MAX_BYTES, openaiProviderOptions, atReasoningEffortNone, exceptSearchPreviewChat, logprobsAtReasoningEffortNoneInChat, logprobsNotWhileReasoningInChat, openaiLanguageModelRows, openaiListedLanguageModelEntries, openaiLanguageModelEntries, unknownModel, unknownReasoningModelEntry, unknownModelEntry, openaiEmbeddingModelEntries, gptImageSizes, customImageSizes, openaiImageModelEntries, imageModelAliases, defaultTranscriptionRequestConfig, openaiTranscriptionModelEntries, transcriptionSnapshotModelIds, openaiSpeechTranslationModelEntries, openaiSpeechModelEntries, liveModelEntry, realtimeModelEntry, realtimeModelEntries, openaiLiveRealtimeCapabilities, openaiModelCatalog, allOpenAIReasoningEfforts, openaiLanguageModelChatOptions, openaiChatMessageProviderOptions, openaiChatResponseSchema, openaiChatChunkSchema, OpenAIChatLanguageModel, openaiCompletionResponseSchema, openaiCompletionChunkSchema, openaiLanguageModelCompletionOptions, OpenAICompletionLanguageModel, openaiEmbeddingModelOptions, openaiTextEmbeddingResponseSchema, OpenAIEmbeddingModel, openaiFilesResponseSchema, openaiFileDeleteResponseSchema, openaiFilesOptionsSchema, OpenAIFiles, openaiImageResponseSchema, baseImageModelOptionsObject, openaiImageModelGenerationOptionsShape, openaiImageModelGenerationOptions, openaiImageModelEditOptionsShape, openaiImageModelEditOptions, OpenAIImageModel, applyPatchInputSchema, applyPatchOutputSchema, applyPatch, codeInterpreterInputSchema, codeInterpreterOutputSchema, codeInterpreterArgsSchema, codeInterpreterToolFactory, codeInterpreter, safetyCheckSchema, computerActionSchema, computerInputSchema, computerOutputSchema, computerToolFactory, computer, customArgsSchema, customInputSchema, customToolFactory, customTool, comparisonFilterSchema, cachedCompoundFilterSchema, compoundFilterSchema, fileSearchArgsSchema, fileSearchOutputSchema, fileSearch, imageGenerationArgsSchema, imageGenerationInputSchema, imageGenerationOutputSchema, imageGenerationToolFactory, imageGeneration, localShellInputSchema, localShellOutputSchema, localShell, shellInputSchema, shellOutputSchema, shellSkillsSchema, shellArgsSchema, shell, toolSearchArgsSchema, toolSearchInputSchema, toolSearchOutputSchema, toolSearchToolFactory, toolSearch2, webSearchArgsSchema, webSearchInputSchema, webSearchOutputSchema, webSearchToolFactory, webSearch, webSearchPreviewArgsSchema, webSearchPreviewInputSchema, webSearchPreviewOutputSchema, webSearchPreview, cachedJsonValueSchema$1, jsonValueSchema$12, mcpArgsSchema, mcpInputSchema, mcpOutputSchema, mcpToolFactory, mcp, programmaticToolCallingInputSchema, programmaticToolCallingOutputSchema, programmaticToolCallingFactory, programmaticToolCalling, openaiTools, cachedJsonValueSchema, jsonValueSchema2, jsonObjectSchema2, openaiResponsesInputTransformationSchema, openaiResponsesPromptCacheDiagnosticsSchema, openaiResponsesUsageSchema, openaiResponsesComputerSafetyCheckSchema, openaiResponsesComputerActionSchema, openaiResponsesComputerCallSchema, openaiResponsesToolCallerSchema, openaiResponsesProgramSchema, openaiResponsesProgramOutputSchema, openaiResponsesLocalShellCallSchema, openaiResponsesNestedErrorChunkSchema, openaiResponsesErrorChunkSchema, openaiResponsesModeledChunkTypes, openaiResponsesModeledOutputItemTypes, openaiResponsesChunkSchema, openaiResponsesResponseSchema, openaiResponsesTextFormatSchema, openaiLanguageModelResponsesOptionsSchema, openaiResponsesSystemMessageOptionsSchema, openaiResponsesToolResultOptionsSchema, parallelToolName, recipientNamePrefix, openaiResponsesReasoningProviderOptionsSchema, MAX_RESPONSES_EVENT_SIZE, openaiResponsesSupportedUrls, OpenAIResponsesLanguageModel, openaiBatchEndpoint, openaiBatchInputFileDefaultExpiresAfterSeconds, openaiBatchProviderOptionsSchema, openaiBatchResponseZodSchema, openaiBatchResponseSchema, openaiBatchResultLineSchema, openaiBatchListResponseSchema, OpenAIBatch, openAIBatchConvertibleProviderToolIds, serverEventSelectorSchema, openaiRealtimeModelLiveOptionsSchema, audioFormatSchema, sessionSchema, startedSessionSchema, usageSchema, transcriptFields, acknowledgmentFields, appendAcknowledgmentFields, serverEventSchema, knownTypes, envelopeSchema, webRTCSessionSchema, OpenAIRealtimeModelLive, OpenAIRealtimeModel, openaiSpeechModelOptionsShape, openaiSpeechModelOptionsSchema, OpenAISpeechModel, openaiTranscriptionResponseSchema, openAITranscriptionModelOptionsShape, openAITranscriptionModelOptions, languageMap, OpenAITranscriptionModel, openAISpeechTranslationModelOptions, OpenAISpeechTranslationModel, openaiSkillResponseSchema, OpenAISkills, VERSION5, openai;
 var init_dist6 = __esm({
-  "node_modules/.pnpm/@ai-sdk+openai@4.0.123_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js"() {
+  "node_modules/.pnpm/@ai-sdk+openai@4.0.125_zod@4.6.7/node_modules/@ai-sdk/openai/dist/index.js"() {
     init_dist4();
     init_experimental_extraction();
     init_dist();
@@ -41138,13 +41177,13 @@ ${toText(question.criteria.false)}`
         topP: false,
         logprobs: false,
         asyncTools: true,
-        flexProcessing: true,
+        flexProcessing: false,
         priorityProcessing: true,
         configurationUpdates: true,
         promptCacheRetention: false,
         promptCacheOptions: true,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: true,
         systemMessageMode: "developer"
       },
@@ -41163,13 +41202,13 @@ ${toText(question.criteria.false)}`
         topP: false,
         logprobs: false,
         asyncTools: true,
-        flexProcessing: true,
+        flexProcessing: false,
         priorityProcessing: true,
         configurationUpdates: true,
         promptCacheRetention: false,
         promptCacheOptions: true,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: true,
         systemMessageMode: "developer"
       },
@@ -41194,7 +41233,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: false,
         promptCacheOptions: true,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: true,
         systemMessageMode: "developer"
       },
@@ -41219,7 +41258,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: false,
         promptCacheOptions: true,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: true,
         systemMessageMode: "developer"
       },
@@ -41245,7 +41284,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: false,
         promptCacheOptions: true,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: true,
         systemMessageMode: "developer"
       },
@@ -41275,7 +41314,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: false,
         promptCacheOptions: true,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: true,
         systemMessageMode: "developer"
       },
@@ -41301,7 +41340,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: false,
         promptCacheOptions: true,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: true,
         systemMessageMode: "developer"
       },
@@ -41323,7 +41362,7 @@ ${toText(question.criteria.false)}`
         asyncTools: false,
         flexProcessing: true,
         priorityProcessing: true,
-        configurationUpdates: false,
+        configurationUpdates: true,
         promptCacheRetention: true,
         promptCacheOptions: true,
         chatTemperature: true,
@@ -41349,7 +41388,7 @@ ${toText(question.criteria.false)}`
         asyncTools: false,
         flexProcessing: true,
         priorityProcessing: true,
-        configurationUpdates: false,
+        configurationUpdates: true,
         promptCacheRetention: true,
         promptCacheOptions: true,
         chatTemperature: true,
@@ -41375,7 +41414,7 @@ ${toText(question.criteria.false)}`
         asyncTools: false,
         flexProcessing: true,
         priorityProcessing: true,
-        configurationUpdates: false,
+        configurationUpdates: true,
         promptCacheRetention: true,
         promptCacheOptions: true,
         chatTemperature: true,
@@ -41401,7 +41440,7 @@ ${toText(question.criteria.false)}`
         asyncTools: false,
         flexProcessing: true,
         priorityProcessing: true,
-        configurationUpdates: false,
+        configurationUpdates: true,
         promptCacheRetention: true,
         promptCacheOptions: true,
         chatTemperature: true,
@@ -41430,7 +41469,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: true,
         promptCacheOptions: false,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: false,
         systemMessageMode: "developer"
       },
@@ -41478,7 +41517,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: true,
         promptCacheOptions: false,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: false,
         systemMessageMode: "developer"
       },
@@ -41503,7 +41542,7 @@ ${toText(question.criteria.false)}`
         promptCacheRetention: true,
         promptCacheOptions: false,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: false,
         systemMessageMode: "developer"
       },
@@ -41523,12 +41562,12 @@ ${toText(question.criteria.false)}`
         logprobs: logprobsAtReasoningEffortNoneInChat,
         asyncTools: false,
         flexProcessing: true,
-        priorityProcessing: false,
+        priorityProcessing: true,
         configurationUpdates: false,
         promptCacheRetention: true,
         promptCacheOptions: false,
         chatTemperature: true,
-        chatFunctionToolsWithReasoning: true,
+        chatFunctionToolsWithReasoning: false,
         responsesLogprobsRequireNonReasoning: false,
         systemMessageMode: "developer"
       },
@@ -41791,7 +41830,7 @@ ${toText(question.criteria.false)}`
         logprobs: logprobsNotWhileReasoningInChat,
         asyncTools: false,
         flexProcessing: true,
-        priorityProcessing: false,
+        priorityProcessing: true,
         configurationUpdates: false,
         promptCacheRetention: true,
         promptCacheOptions: false,
@@ -43094,7 +43133,7 @@ ${toText(question.criteria.false)}`
       "whisper-1": {
         capabilities: { transcription: {
           transcription: true,
-          streaming: false,
+          streaming: true,
           streamingDelay: false,
           duration: true,
           segments: true,
@@ -43108,7 +43147,7 @@ ${toText(question.criteria.false)}`
       "gpt-4o-mini-transcribe": {
         capabilities: { transcription: {
           transcription: true,
-          streaming: false,
+          streaming: true,
           streamingDelay: false,
           duration: false,
           segments: false,
@@ -43119,7 +43158,7 @@ ${toText(question.criteria.false)}`
       "gpt-4o-transcribe": {
         capabilities: { transcription: {
           transcription: true,
-          streaming: false,
+          streaming: true,
           streamingDelay: false,
           duration: false,
           segments: false,
@@ -43557,6 +43596,7 @@ ${toText(question.criteria.false)}`
         })).options ?? {};
         const { capabilities: { language: modelCapabilities }, requestConfig: { language: modelRequestConfig } } = getOpenAILanguageModelEntry(this.modelId);
         const requiresNoReasoningEffort = !modelCapabilities.endpoints.chat.functionToolsWithReasoning && openaiOptions.reasoningEffort == null && (tools?.some((tool2) => tool2.type === "function") ?? false);
+        if (requiresNoReasoningEffort && modelCapabilities.reasoning.efforts?.includes("none") === false) throw new UnsupportedFunctionalityError({ functionality: `function tools with ${this.modelId} in the Chat Completions API; use the Responses API instead` });
         if (requiresNoReasoningEffort && isCustomReasoning(reasoning) && reasoning !== "none") warnings2.push({
           type: "compatibility",
           feature: "reasoning",
@@ -46861,6 +46901,7 @@ ${toText(question.criteria.false)}`
       itemId: external_exports.string().nullish(),
       reasoningEncryptedContent: external_exports.string().nullish()
     })));
+    MAX_RESPONSES_EVENT_SIZE = 536870912;
     openaiResponsesSupportedUrls = {
       "image/*": [/^https?:\/\/.*$/],
       "application/pdf": [/^https?:\/\/.*$/]
@@ -47683,7 +47724,7 @@ ${toText(question.criteria.false)}`
             stream: true
           }),
           failedResponseHandler: openaiFailedResponseHandler,
-          successfulResponseHandler: createEventSourceResponseHandler(openaiResponsesChunkSchema),
+          successfulResponseHandler: createEventSourceResponseHandler(openaiResponsesChunkSchema, { maxEventSize: MAX_RESPONSES_EVENT_SIZE }),
           abortSignal: options.abortSignal,
           fetch: this.config.fetch
         });
@@ -48659,7 +48700,14 @@ ${toText(question.criteria.false)}`
       * upload time. OpenAI accepts integers between 3600 (1 hour) and
       * 2592000 (30 days) inclusive. Defaults to 48 hours.
       */
-      inputFileExpiresAfter: external_exports.number().int().min(3600).max(2592e3).optional()
+      inputFileExpiresAfter: external_exports.number().int().min(3600).max(2592e3).optional(),
+      /**
+      * TTL in seconds for the batch output and error files, measured from
+      * when each file is created. OpenAI accepts integers between 3600
+      * (1 hour) and 2592000 (30 days) inclusive. Defaults to OpenAI's file
+      * retention.
+      */
+      outputFileExpiresAfter: external_exports.number().int().min(3600).max(2592e3).optional()
     })));
     openaiBatchResponseZodSchema = () => external_exports.object({
       id: external_exports.string(),
@@ -48712,7 +48760,8 @@ ${toText(question.criteria.false)}`
           feature: "webhookUrl",
           details: "The OpenAI Batch API does not support per-batch webhook URLs."
         } }];
-        const inputFileExpiresAfterSeconds = (await this.parseBatchProviderOptions(options.providerOptions))?.inputFileExpiresAfter ?? openaiBatchInputFileDefaultExpiresAfterSeconds;
+        const batchOptions = await this.parseBatchProviderOptions(options.providerOptions);
+        const inputFileExpiresAfterSeconds = batchOptions?.inputFileExpiresAfter ?? openaiBatchInputFileDefaultExpiresAfterSeconds;
         for (const request of options.requests) {
           const preparedRequest = await this.prepareRequest(request);
           fileParts.push(JSON.stringify({
@@ -48769,7 +48818,11 @@ ${toText(question.criteria.false)}`
           body: {
             input_file_id: uploadedFile.id,
             endpoint: openaiBatchEndpoint,
-            completion_window: "24h"
+            completion_window: "24h",
+            ...batchOptions?.outputFileExpiresAfter != null ? { output_expires_after: {
+              anchor: "created_at",
+              seconds: batchOptions.outputFileExpiresAfter
+            } } : {}
           },
           failedResponseHandler: openaiFailedResponseHandler,
           successfulResponseHandler: createJsonResponseHandler(openaiBatchResponseSchema),
@@ -48802,7 +48855,7 @@ ${toText(question.criteria.false)}`
         return batchOptions;
       }
       async doGetBatchStatus(options) {
-        return convertOpenAIBatchStatus(await this.retrieveBatch(options));
+        return convertOpenAIBatchStatusWithFileMetadata(await this.retrieveBatch(options));
       }
       async doCancelBatch(options) {
         await postJsonToApi({
@@ -48832,7 +48885,7 @@ ${toText(question.criteria.false)}`
         return {
           batches: page.data.map((batch) => ({
             batchId: batch.id,
-            ...convertOpenAIBatchStatus(batch)
+            ...convertOpenAIBatchStatusWithFileMetadata(batch)
           })),
           ...page.has_more && page.last_id != null ? { nextCursor: page.last_id } : {}
         };
@@ -49788,12 +49841,12 @@ ${toText(question.criteria.false)}`
         };
       }
     };
-    VERSION5 = "4.0.123";
+    VERSION5 = "4.0.125";
     openai = createOpenAI();
   }
 });
 
-// node_modules/.pnpm/@ai-sdk+xai@5.0.50_zod@4.6.7/node_modules/@ai-sdk/xai/dist/index.js
+// node_modules/.pnpm/@ai-sdk+xai@5.0.52_zod@4.6.7/node_modules/@ai-sdk/xai/dist/index.js
 var dist_exports3 = {};
 __export(dist_exports3, {
   Experimental_XaiRealtimeModel: () => XaiRealtimeModel,
@@ -51299,9 +51352,9 @@ function createXai(options = {}) {
   provider.tools = xaiTools;
   return provider;
 }
-var apiErrorSchema, responsesErrorSchema, speechErrorSchema, xaiErrorDataSchema, xaiFailedResponseHandler, xaiImageModelOptions, xaiProviderOptions, languageModelDefinitions2, languageModelRows2, listedLanguageModelEntries2, unlistedModelsWithoutReasoningEffort, unlistedModelsWithoutNoneReasoningEffort, commonAspectRatios, defaultSpeechModelEntry, defaultTranscriptionModelEntry, xaiImageModelEntries, xaiTranscriptionModelEntries, xaiRealtimeModelEntries, xaiModelCatalog, XaiImageModel, xaiImageResponseSchema, xaiFilesResponseSchema, xaiFileDeleteResponseSchema, xaiFilePartProviderOptions, annotationSchema, messageContentPartSchema, reasoningSummaryPartSchema, toolCallSchema, webSearchWireSourceSchema, webSearchWireActionSchema, mcpCallSchema, outputItemSchema, xaiResponsesUsageSchema, xaiResponsesResponseSchema, xaiResponsesResponseSchemaValidator, xaiResponsesChunkSchema, xaiLanguageModelResponsesOptions, fileSearchArgsSchema2, fileSearchOutputSchema2, fileSearchToolFactory, fileSearch2, imageGenerationArgsSchema2, imageGenerationInputSchema2, imageGenerationOutputSchema2, imageGenerationToolFactory2, imageGeneration2, mcpServerArgsSchema, mcpServerOutputSchema, mcpServerToolFactory, mcpServer, webSearchArgsSchema2, webSearchOutputSchema2, webSearchToolFactory2, webSearch2, xSearchArgsSchema, xSearchOutputSchema, xSearchToolFactory, xSearch, xaiResponsesSupportedUrls, XaiResponsesLanguageModel, xaiBatchEndpoint, xaiBatchName, xaiBatchResultsPageSize, xaiBatchProviderOptionsSchema, xaiBatchImageResponseSchema, xaiBatchResponseZodSchema, xaiBatchResponseSchema, xaiBatchErrorSchema, xaiBatchResultSchema, xaiBatchTextResponseSchema, xaiBatchResultsPageSchema, xaiBatchListResponseSchema, XaiBatch, XaiRealtimeModel, codeExecutionOutputSchema, codeExecutionToolFactory, codeExecution, viewImageOutputSchema, viewImageToolFactory, viewImage, viewXVideoOutputSchema, viewXVideoToolFactory, viewXVideo, xaiTools, VERSION6, xaiFilesOptionsSchema, XaiFiles, nonEmptyStringSchema, resolutionSchema, modeSchema, keyframeSchema, storageOptionsSchema, baseFields, runtimeSchema, xaiVideoModelOptionsSchema, RESOLUTION_MAP, isVideoFile, isImageReference, isAudioReference, XaiVideoModel, xaiCreateVideoResponseSchema, xaiVideoStatusResponseSchema, xaiVideoStatusJsonResponseHandler, MAX_PENDING_BODY_BYTES, textDecoder2, xaiVideoStatusResponseHandler, xaiSpeechModelOptionsSchema, speechDefaults, XaiSpeechModel, xaiSpeechTimestampsResponseSchema, xaiTranscriptionModelOptionsSchema, XaiTranscriptionModel, inputAudioFormatEncodings, xaiTranscriptionResponseSchema, xai;
+var apiErrorSchema, responsesErrorSchema, speechErrorSchema, xaiErrorDataSchema, xaiFailedResponseHandler, xaiImageModelOptions, xaiProviderOptions, languageModelDefinitions2, languageModelRows2, listedLanguageModelEntries2, unlistedModelsWithoutReasoningEffort, unlistedModelsWithoutNoneReasoningEffort, commonAspectRatios, defaultSpeechModelEntry, defaultTranscriptionModelEntry, xaiImageModelEntries, xaiTranscriptionModelEntries, xaiRealtimeModelEntries, xaiModelCatalog, XaiImageModel, xaiImageResponseSchema, xaiFilesResponseSchema, xaiFileDeleteResponseSchema, xaiFilePartProviderOptions, annotationSchema, messageContentPartSchema, reasoningSummaryPartSchema, toolCallSchema, webSearchWireSourceSchema, webSearchWireActionSchema, mcpCallSchema, outputItemSchema, xaiResponsesUsageSchema, xaiResponsesResponseSchema, xaiResponsesResponseSchemaValidator, xaiResponsesChunkSchema, xaiLanguageModelResponsesOptions, fileSearchArgsSchema2, fileSearchOutputSchema2, fileSearchToolFactory, fileSearch2, imageGenerationArgsSchema2, imageGenerationInputSchema2, imageGenerationOutputSchema2, imageGenerationToolFactory2, imageGeneration2, mcpServerArgsSchema, mcpServerOutputSchema, mcpServerToolFactory, mcpServer, webSearchArgsSchema2, webSearchOutputSchema2, webSearchToolFactory2, webSearch2, xSearchArgsSchema, xSearchOutputSchema, xSearchToolFactory, xSearch, MAX_RESPONSES_EVENT_SIZE2, xaiResponsesSupportedUrls, XaiResponsesLanguageModel, xaiBatchEndpoint, xaiBatchName, xaiBatchResultsPageSize, xaiBatchProviderOptionsSchema, xaiBatchImageResponseSchema, xaiBatchResponseZodSchema, xaiBatchResponseSchema, xaiBatchErrorSchema, xaiBatchResultSchema, xaiBatchTextResponseSchema, xaiBatchResultsPageSchema, xaiBatchListResponseSchema, XaiBatch, XaiRealtimeModel, codeExecutionOutputSchema, codeExecutionToolFactory, codeExecution, viewImageOutputSchema, viewImageToolFactory, viewImage, viewXVideoOutputSchema, viewXVideoToolFactory, viewXVideo, xaiTools, VERSION6, xaiFilesOptionsSchema, XaiFiles, nonEmptyStringSchema, resolutionSchema, modeSchema, keyframeSchema, storageOptionsSchema, baseFields, runtimeSchema, xaiVideoModelOptionsSchema, RESOLUTION_MAP, isVideoFile, isImageReference, isAudioReference, XaiVideoModel, xaiCreateVideoResponseSchema, xaiVideoStatusResponseSchema, xaiVideoStatusJsonResponseHandler, MAX_PENDING_BODY_BYTES, textDecoder2, xaiVideoStatusResponseHandler, xaiSpeechModelOptionsSchema, speechDefaults, XaiSpeechModel, xaiSpeechTimestampsResponseSchema, xaiTranscriptionModelOptionsSchema, XaiTranscriptionModel, inputAudioFormatEncodings, xaiTranscriptionResponseSchema, xai;
 var init_dist7 = __esm({
-  "node_modules/.pnpm/@ai-sdk+xai@5.0.50_zod@4.6.7/node_modules/@ai-sdk/xai/dist/index.js"() {
+  "node_modules/.pnpm/@ai-sdk+xai@5.0.52_zod@4.6.7/node_modules/@ai-sdk/xai/dist/index.js"() {
     init_dist();
     init_dist4();
     init_v4();
@@ -52451,6 +52504,7 @@ var init_dist7 = __esm({
       outputSchema: xSearchOutputSchema
     });
     xSearch = (args = {}) => xSearchToolFactory(args);
+    MAX_RESPONSES_EVENT_SIZE2 = 536870912;
     xaiResponsesSupportedUrls = {
       "image/*": [/^https?:\/\/.*$/],
       "application/pdf": [/^https?:\/\/.*$/],
@@ -52766,7 +52820,7 @@ var init_dist7 = __esm({
           headers: combineHeaders(await resolve2(this.config.headers), options.headers),
           body,
           failedResponseHandler: xaiFailedResponseHandler,
-          successfulResponseHandler: createEventSourceResponseHandler(xaiResponsesChunkSchema),
+          successfulResponseHandler: createEventSourceResponseHandler(xaiResponsesChunkSchema, { maxEventSize: MAX_RESPONSES_EVENT_SIZE2 }),
           abortSignal: options.abortSignal,
           fetch: this.config.fetch
         });
@@ -53744,7 +53798,7 @@ var init_dist7 = __esm({
       webSearch: webSearch2,
       xSearch
     };
-    VERSION6 = "5.0.50";
+    VERSION6 = "5.0.52";
     xaiFilesOptionsSchema = lazySchema(() => zodSchema(external_exports.looseObject({
       teamId: external_exports.string().optional(),
       filePath: external_exports.string().optional(),
@@ -54762,7 +54816,7 @@ var init_dist7 = __esm({
   }
 });
 
-// node_modules/.pnpm/@ai-sdk+openai-compatible@3.0.94_zod@4.6.7/node_modules/@ai-sdk/openai-compatible/dist/index.js
+// node_modules/.pnpm/@ai-sdk+openai-compatible@3.0.96_zod@4.6.7/node_modules/@ai-sdk/openai-compatible/dist/index.js
 var dist_exports4 = {};
 __export(dist_exports4, {
   OpenAICompatibleChatLanguageModel: () => OpenAICompatibleChatLanguageModel,
@@ -55290,7 +55344,7 @@ function createOpenAICompatible(options) {
 }
 var openaiCompatibleProviderOptions, openaiCompatibleRequestDefaults, defaultOpenAICompatibleErrorStructure, openaiCompatibleLanguageModelChatOptions, OpenAICompatibleChatLanguageModel, openaiCompatibleTokenUsageSchema, openAICompatibleContentSchema, OpenAICompatibleChatResponseSchema, chunkBaseSchema, createOpenAICompatibleChatChunkSchema, openaiCompatibleLanguageModelCompletionOptions, OpenAICompatibleCompletionLanguageModel, usageSchema2, openaiCompatibleCompletionResponseSchema, createOpenAICompatibleCompletionChunkSchema, openaiCompatibleEmbeddingModelOptions, OpenAICompatibleEmbeddingModel, openaiTextEmbeddingResponseSchema2, OpenAICompatibleImageModel, openaiCompatibleImageResponseSchema, VERSION7;
 var init_dist8 = __esm({
-  "node_modules/.pnpm/@ai-sdk+openai-compatible@3.0.94_zod@4.6.7/node_modules/@ai-sdk/openai-compatible/dist/index.js"() {
+  "node_modules/.pnpm/@ai-sdk+openai-compatible@3.0.96_zod@4.6.7/node_modules/@ai-sdk/openai-compatible/dist/index.js"() {
     init_dist();
     init_dist4();
     init_v4();
@@ -56425,7 +56479,7 @@ var init_dist8 = __esm({
         total_tokens: external_exports.number().nullish()
       }).nullish()
     })));
-    VERSION7 = "3.0.94";
+    VERSION7 = "3.0.96";
   }
 });
 
@@ -60739,7 +60793,7 @@ var FileResponseCache = class {
   }
 };
 
-// node_modules/.pnpm/ai@7.0.181_zod@4.6.7/node_modules/ai/dist/rolldown-runtime-D7D4PA-g.js
+// node_modules/.pnpm/ai@7.0.184_zod@4.6.7/node_modules/ai/dist/rolldown-runtime-D7D4PA-g.js
 var __defProp2 = Object.defineProperty;
 var __exportAll = (all, no_symbols) => {
   let target = {};
@@ -60751,7 +60805,7 @@ var __exportAll = (all, no_symbols) => {
   return target;
 };
 
-// node_modules/.pnpm/@ai-sdk+gateway@4.0.154_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/index.js
+// node_modules/.pnpm/@ai-sdk+gateway@4.0.157_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/index.js
 init_dist4();
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/mini/external.js
@@ -61107,7 +61161,7 @@ init_core2();
 init_core2();
 init_locales();
 
-// node_modules/.pnpm/@ai-sdk+gateway@4.0.154_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/index.js
+// node_modules/.pnpm/@ai-sdk+gateway@4.0.157_zod@4.6.7/node_modules/@ai-sdk/gateway/dist/index.js
 init_dist();
 var import_oidc = __toESM(require_dist(), 1);
 var GATEWAY_REALTIME_SUBPROTOCOL = "ai-gateway-realtime.v1";
@@ -62538,6 +62592,7 @@ var gatewayImageResponseSchema = lazySchema(() => zodSchema(z2.object({
   providerMetadata: z2.optional(z2.record(z2.string(), providerMetadataEntrySchema$3())),
   usage: z2.optional(gatewayImageUsageSchema())
 })));
+var MAX_RESULT_EVENT_SIZE = 536870912;
 var GatewayVideoModel = class {
   constructor(modelId, config2) {
     this.modelId = modelId;
@@ -62565,7 +62620,8 @@ var GatewayVideoModel = class {
           });
           const reader = parseJsonEventStream({
             stream: response.body,
-            schema: gatewayVideoEventSchema
+            schema: gatewayVideoEventSchema,
+            maxEventSize: MAX_RESULT_EVENT_SIZE
           }).getReader();
           const { done, value: parseResult } = await reader.read();
           reader.releaseLock();
@@ -64702,7 +64758,7 @@ var gatewayTools = {
 async function getVercelRequestId() {
   return (0, import_oidc.getContext)().headers?.["x-vercel-id"];
 }
-var VERSION2 = "4.0.154";
+var VERSION2 = "4.0.157";
 var AI_GATEWAY_PROTOCOL_VERSION = "0.0.1";
 var gatewayClientSecretResponseSchema = lazySchema(() => zodSchema(z2.object({
   token: z2.string(),
@@ -65061,7 +65117,7 @@ function assertGatewayClientSecretServerEnvironment() {
   if (typeof globalThis.window !== "undefined") throw new Error("AI Gateway client secrets must be minted server-side: minting needs your Gateway credential, which must never reach the browser. Call gateway.experimental_realtime.getToken(), gateway.experimental_transcription.getToken(), or gateway.experimental_speech.getToken() from your server and pass the returned token to the client.");
 }
 
-// node_modules/.pnpm/ai@7.0.181_zod@4.6.7/node_modules/ai/dist/default-stop-condition-D8PwkeWe.js
+// node_modules/.pnpm/ai@7.0.184_zod@4.6.7/node_modules/ai/dist/default-stop-condition-qIJvh-uv.js
 init_dist4();
 init_dist();
 var name$112 = "AI_InvalidArgumentError";
@@ -65602,7 +65658,7 @@ function resolveLanguageModel(model, onWarning) {
   }
   return asLanguageModelV4(model, onWarning);
 }
-var VERSION3 = "7.0.181";
+var VERSION3 = "7.0.184";
 var download = async ({ url: url3, maxBytes, abortSignal, fetch: fetch2 }) => {
   const urlText = url3.toString();
   try {
@@ -68292,7 +68348,7 @@ async function mapWithConcurrency({ items, concurrency, abortSignal, execute }) 
   return results;
 }
 
-// node_modules/.pnpm/ai@7.0.181_zod@4.6.7/node_modules/ai/dist/index.js
+// node_modules/.pnpm/ai@7.0.184_zod@4.6.7/node_modules/ai/dist/index.js
 init_dist4();
 init_dist();
 init_v4();
