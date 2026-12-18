@@ -1,155 +1,217 @@
-# Intent Outreach
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img alt="Intent Outreach. Research, enrich and draft on your machine, with your keys. A person approves every message." src="assets/banner-light.svg" width="860">
+  </picture>
+</p>
 
-<!-- intent-select-partner:start -->
-<p><a href="https://intentsolutions.io/"><img src="https://raw.githubusercontent.com/intent-solutions-io/.github/b82af5d3e7951d85e39ea9e65cc24ee8278722a7/assets/brand/claude-select-partner.svg" alt="Intent Solutions: Claude Partner Network Select Services Partner" width="300" height="95" /></a></p>
+<h1 align="center">Intent Outreach</h1>
 
-Intent Solutions is a Claude Partner Network Select Services Partner.
-<!-- intent-select-partner:end -->
+<p align="center">
+  <strong>Outbound prospecting that researches, enriches and drafts, then stops and waits for you.</strong><br>
+  For any business that sells to other companies, with real estate built in and room for your industry.<br>
+  A Claude Code plugin and a CLI. It runs on your machine, with your own data-provider and model keys.<br>
+  It drafts and records. <strong>It never sends a message.</strong>
+</p>
 
-**Explore the project:** [real estate workflow showcase](https://demos.intentsolutions.io/batchdata/)
-· [project voice and positioning](brand/README.md)
-· [workflow market research](000-docs/039-RA-ANLY-real-estate-workflow-market.md)
-· [related real-estate projects](000-docs/040-RA-ANLY-estate-real-estate-workflows.md).
-The showcase lets agents, investors and prospectors shape an example around their
-criteria and desired output, separately from the working property sandbox.
-The technical engine documentation follows.
+<p align="center">
+  <a href="https://github.com/jeremylongshore/intent-outreach/actions/workflows/ci.yml"><img src="https://github.com/jeremylongshore/intent-outreach/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/jeremylongshore/intent-outreach/actions/workflows/codeql.yml"><img src="https://github.com/jeremylongshore/intent-outreach/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <a href="https://ko-fi.com/U5S225PTME"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ko-fi"></a>
+  <img src="https://img.shields.io/badge/node-%E2%89%A522.16-10b981?style=flat-square&logo=node.js&logoColor=white" alt="Node 22.16 or newer">
+  <img src="https://img.shields.io/badge/local--first-on--device-10b981?style=flat-square" alt="local-first">
+  <img src="https://img.shields.io/badge/Google-zero-0f172a?style=flat-square" alt="zero Google dependency">
+</p>
 
-**AI outbound prospecting for founders who do their own selling — research → enrich → outreach, in
-Claude Code, with your own model.**
-
-Intent Outreach is a model-agnostic, Claude-Code-native SDR orchestrator. It researches companies,
-enriches the leads, and drafts personalized outreach — running **fully on your machine**, with **your
-own** data-provider and model keys, and **zero Google dependency**. MiniMax M3 is the default model. OpenAI
-(gpt-4o) and Claude are also enabled; xAI requires explicit selection and a passing keyed model eval.
-It drafts and records; it **never sends** a message to anyone.
-
-As a Claude Code plugin, an **orchestrator skill** (`/intent-outreach`) dispatches **phase sub-agents**
-(research → enrich → draft) over a **bundled MCP server** that houses your data-provider APIs — keeping
-each phase in its own context while the orchestrator checkpoints with you between stages.
-
-> Built for technical founders / indie SaaS & AI startups who do their own outbound — no SDR
-> headcount, no per-seat data tools, you own your keys and your data.
+<p align="center">
+  <a href="#getting-started"><strong>Get started</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#who-its-for">Who it's for</a>
+  &nbsp;·&nbsp;
+  <a href="#how-a-run-works">How a run works</a>
+  &nbsp;·&nbsp;
+  <a href="#is-it-real-the-proof">The proof</a>
+  &nbsp;·&nbsp;
+  <a href="https://demos.intentsolutions.io/intentoutreach/">Showcase</a>
+</p>
 
 ---
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U5S225PTME)
+## The 60-second version
 
-## Why it's different
+You give it an ideal customer profile and a list of companies, or a ZIP code full of properties. It looks the targets up across the data providers you have keys for, finds the right people, scores each lead against your profile and drafts a short, grounded first message for each one. Then it stops.
 
-- **Local-only.** Runs on your machine. No hosted database, no telemetry, no server-side retention.
-  See [Where your data lives](#where-your-data-lives).
-- **BYO keys.** Connector + model keys live in your environment or a local secrets file. They're read
-  locally and sent only to each provider's own API — never to us, never to a cloud secret store — and
-  are scrubbed from any error message the tool records.
-- **Deterministic where it matters.** Connectors are called in a fixed order in code; the model is
-  called only at two seams (fit-scoring, drafting). The LLM never decides which API to hit.
-- **A real data model + a hard gate.** Every record is a validated value type. Un-validated model
-  output cannot reach storage: the type system rejects it, the store re-validates every record at
-  runtime before writing, and CI enforces both.
-- **Untrusted data stays data.** Connector and web text is fenced off from the model's instructions, and
-  every draft passes a deterministic guard that rejects links, emails or phone numbers that weren't in the
-  inputs. A rejected draft is recorded, never saved as a message.
-- **Model-agnostic, but earned.** A model runs unguarded only after it passes the eval harness with a real
-  key. Approval is per model, recorded in `evals/supported.ts`.
-- **Pluggable connectors.** Ships adapters for Apollo, Hunter, People Data Labs, Exa, Crunchbase,
-  LeadMagic, Clay, Clearbit, and ZoomInfo — and a registry so you can add your own in one file.
-- **Compliance in code, not in the prompt.** A fail-closed gate runs before any draft: your local
-  suppression list first, then the pack's own checks (DNC, TCPA quiet hours, service area). Email drafts
-  get a CAN-SPAM footer appended by code from your sender identity. `b2b-sdr` ships as the default pack.
+Every draft lands in an approval queue. Nothing leaves your machine as a message until a person approves that exact text, and whatever does the sending has to pass one more check at the moment it sends.
 
-Requires **Node.js 22.16 or newer** (Node 22 LTS is used in CI).
+- **Research, then enrichment, in a fixed order.** Connectors run in the order the code sets. The model never picks which API to call.
+- **The model writes in only two places:** a fit score and a draft. Both outputs are checked by code before anything is stored.
+- **Your keys, your disk.** Keys come from your environment or a local file. Runs are stored encrypted in a local SQLite file. There is no hosted database and no telemetry.
 
-## Two ways to run it
+## The problem
 
-### 1. Claude Code plugin (primary)
+AI prospecting tools are good at volume. They are much worse at the questions that come after a bad email goes out: where did that claim come from, who said this person could be contacted, and who looked at it before it went?
+
+Most tools can't answer, because the model wrote the message, the model chose the facts and a scheduler sent it. Intent Outreach is built the other way around. The model proposes; code decides what is kept, what is blocked and what is ready for a person to approve.
+
+## How we're different
+
+| | How it works |
+|---|---|
+| **It never sends** | The engine drafts and records. Sending is someone else's job, and that sender must call `check-send` first. |
+| **A person approves the exact text** | Approval is bound to a digest of the channel, subject, body and call to action. Edit one word and the approval is void. |
+| **Opt-outs win, always** | Your local suppression list runs ahead of every rule pack, so swapping packs can never drop an opt-out. |
+| **Drafts can't invent facts** | A deterministic guard rejects any link, email, phone number or quantified claim that wasn't in the inputs. Rejected drafts are recorded for audit, never saved as messages. |
+| **Compliance is code, not prompt** | The CAN-SPAM footer is appended by code from your sender identity. Quiet hours, DNC and consent are checked by pure functions, fail-closed. |
+| **Models earn their place** | A model runs ungated only after it passes a keyed eval for that exact model and rule pack. Approvals are committed in `evals/supported.ts`. |
+| **Bring any provider** | 11 data connectors ship today, and you can register your own in one file. MiniMax M3 is the default model; Claude, OpenAI and xAI adapters are included. |
+
+## How a run works
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{
+  'primaryColor':'#10b981','primaryBorderColor':'#047857','primaryTextColor':'#ffffff',
+  'lineColor':'#34d399','clusterBkg':'#10b98110','clusterBorder':'#10b981'}}}%%
+flowchart LR
+    IN["<b>You</b><br/>profile + domains<br/>or ZIPs / parcels"] --> R["<b>Research</b><br/>connectors in<br/>fixed order"]
+    R --> CP1{{"you pick<br/>the leads"}}
+    CP1 --> E["<b>Enrich</b><br/>people, emails,<br/>context"]
+    E --> G["<b>Gate</b><br/>suppression list,<br/>then pack rules"]
+    G --> D["<b>Score + draft</b><br/>the only<br/>model calls"]
+    D --> GU["<b>Guard</b><br/>no invented links,<br/>numbers or claims"]
+    GU --> F["<b>Footer</b><br/>added by code"]
+    F --> V["<b>Validate + save</b><br/>encrypted, local"]
+    V --> Q{{"approval<br/>queue"}}
+    Q -.->|your sender| S["<b>check-send</b><br/>at send time"]
+```
+
+Inside Claude Code, the `/intent-outreach` skill runs each phase in its own sub-agent (`outreach-researcher`, `outreach-enricher`, `outreach-drafter`) and checks in with you between phases. The CLI runs the same pipeline from one command.
+
+**The rule that makes it work:** *the model proposes; deterministic code owns durable state.* A model can suggest a score or a draft. Only code can store it, and only a person can approve it.
+
+## What you get back
+
+Every run is one validated record. These are the parts you'll look at most:
+
+| Field | What it holds |
+|---|---|
+| `messages` | Drafts that passed every check, each with the exact prompt version used (`file@sha8`). |
+| `rejectedDrafts` | Drafts that failed the guard, with the reason. Kept for audit, never sent. |
+| `blockedContacts` | Contacts stopped by the suppression list or the pack's rules, never drafted. |
+| `errors` / `failedConnectors` | A failure on one lead or provider is isolated; the rest of the run continues. |
+| `credits` / cost | Vendor credits spent against your budget and real model usage. |
+
+A guard rejection reads like this (illustrative, in the real format):
+
+```json
+{
+  "contactKey": "jane@example.com",
+  "issues": [
+    "voice: em dash (body)",
+    "claim: \"40 acquisitions a year\" adds a rate (\"a year\") the inputs do not state"
+  ]
+}
+```
+
+And a send-time check that says no looks like this (exit code 3):
+
+```console
+$ intent-outreach check-send --profile ./me.json < message.json
+{ "sendable": false, "reasons": ["approval:missing", "suppressed:domain"], ... }
+```
+
+Any non-zero exit means **do not send**.
+
+## Who it's for
+
+**Anyone who sells to other businesses.** A software startup, an agency, a consultancy, a manufacturer or a services firm all use it the same way: describe who you sell to, list the companies, and it finds the right people and drafts the first message. Nothing in the B2B path is tied to one industry.
+
+**Real estate, fully built out.** Residential agents and investors get their own campaign type that drafts letters to owners of record, with the rules that work needs already in code.
+
+**Your industry, as a pack.** Industries with their own rules, such as insurance, mortgage, healthcare services or commercial real estate, plug in as a *rule pack*: its checks, prompts and draft rules, running over the same engine and the same safety chain. That is how real estate was added. Two packs ship today (`b2b-sdr` and `residential-re`); a commercial real estate pack is planned, not built. See [Adding a vertical pack](CLAUDE.md#adding-a-vertical-pack).
+
+| | Selling to companies (any industry) | Residential property owners |
+|---|---|---|
+| **Command** | `run --icp ... --domains a.com,b.com` | `property-run --icp ... --zips 32507` or `--parcels FIPS:APN` |
+| **Rule pack** | `b2b-sdr` (default) | `residential-re` |
+| **Who gets the draft** | The right role at each company | The owner of record |
+| **Default channel** | Email | Mail (a letter) |
+| **Extra rules** | Buyer-title ranking, voice rules | Service area, manual review for probate, divorce and pre-foreclosure, active-listing check, fair-housing language lint, license line on every letter |
+
+Also included, for any business: `inbound` drafts the first reply to a website inquiry behind the same suppression, consent and guard checks, and `monitor` watches ZIPs or parcels for sales, value, listing and distress changes and drafts only the changes.
+
+## What it does *not* do (read this before you rely on it)
+
+| Area | What you get | The limit |
+|---|---|---|
+| Sending | Drafts, an approval queue and a send-time check. | No sender. Delivery, warm-up and reply handling are yours. |
+| Approval in Claude Code | The MCP `approve` tool, called only on your explicit word. | The server cannot prove a person read the draft; those decisions are logged as `by: "mcp"`. For a strictly human approval, use the CLI, which records your OS user. |
+| Encryption | Runs are encrypted with AES-256-GCM before SQLite sees them. | It covers the run store only. Suppression, consent and approval ledgers, caches and exports are separate files. Lose the key file and the runs are unrecoverable. See [SECURITY.md](SECURITY.md). |
+| Phone and SMS rules | A conservative window: 8am to 8pm recipient-local, Monday to Saturday (Texas from 9am). | Holidays are not modeled. This is engineering, not legal advice; have counsel review before automating calls or SMS. |
+| Public records | Free, keyless sources: the Florida statewide parcel roll and FEMA flood zones. | Florida only today. The one built-in service area covers coastal Alabama and western Florida ZIPs; Alabama parcels need a source whose terms allow outreach. |
+| Model approvals | MiniMax records are verified by keyed eval runs. | The Claude (`claude-sonnet-4-6`) and OpenAI (`gpt-4o`) records are legacy claims marked `verified: false`; they run with a warning until a keyed re-run passes. xAI is gated until one passes. |
+
+## Is it real? The proof
+
+- **Every pull request runs five required checks:** `build-test` (typecheck, lint, bundle freshness, tests with coverage thresholds, an offline eval wiring check), `invariants` (the storage proofs below plus a hash-pinned audit harness), `e2e` (a real MCP client over stdio and the shipped CLI, against the committed bundle), `security` (gitleaks and a production dependency audit) and CodeQL.
+- **Storage is guarded three ways.** `saveRun` accepts only a `Validated<CampaignRun>`, a type only `validator.ts` can mint; it re-validates at runtime anyway; and CI rejects any cast that would fake the type. Un-validated model output cannot reach disk.
+- **The test suite is large.** 1,760 tests across 69 files as of 2026-12-17.
+- **Model approvals have receipts.** MiniMax M3 passed the B2B eval 3 times with all 10 fixtures passing every run ([result](evals/results/2026-10-05-minimax-MiniMax-M3-outreach.v3@eb798ecb-4.json)). MiniMax M3.1 Flash Preview passed the residential eval 3 times, 29 of 29 fixtures each run, with 21 of 21 grounded judge checks passing ([result](evals/results/2026-10-08-minimax-MiniMax-M3.1-Flash-Preview-residential-draft.v1@a183ee83-3.json)).
+- **Architectural rules are enforced in CI**, not just written down: no Google or cloud SDK imports, the store never imports the model layer, connectors never read `process.env`, and no agent frameworks.
+
+## Getting started
+
+Requires **Node.js 22.16 or newer**. The built `bundle/` is committed, so neither path needs `npm install`.
+
+### In Claude Code (recommended)
 
 ```text
 /plugin marketplace add jeremylongshore/intent-outreach
 /plugin install intent-outreach@jeremylongshore
 ```
 
-Then invoke the skill (`/intent-outreach`) with an ICP and some domains. The skill drives the bundled
-**Intent Outreach MCP server** through deterministic Research → Enrich → Outreach phases, checkpoints
-with you between each, drafts grounded messages, and saves a **validated** run locally.
+Set at least one data-provider key and one model key in the environment Claude Code starts from, then run `/intent-outreach` with a profile and a few domains. Companion commands: `/outreach-connectors` shows what's configured, `/outreach-research` does a quick research pass and `/outreach-profile` inspects or scaffolds a Report Profile.
 
-The plugin also ships:
-
-- **Phase sub-agents** — the orchestrator skill dispatches one per stage via the `Agent` tool:
-  `outreach-researcher` (Phase 1, one per domain — fan-out), `outreach-enricher` (Phase 2),
-  `outreach-drafter` (Phase 3, grounded score + draft). Each keeps its own context and calls only the
-  deterministic MCP tools for its stage; the orchestrator aggregates and checkpoints with you.
-- **Companion skills (slash commands)** — `/outreach-connectors` (which data connectors are
-  configured), `/outreach-research` (quick Phase-1-only research without a full campaign),
-  `/outreach-profile` (inspect or scaffold a Report Profile). Each is a focused, user-invocable skill.
-- **A `SessionStart` hook** that prints a one-line connector-readiness status.
-
-#### The MCP server: plugin scope vs project scope
-
-The same server, named `intent-outreach`, is registered in two places:
-
-| Where you run Claude Code | Entry used | Command | Tool names |
-|---|---|---|---|
-| Anywhere, with the plugin installed | `.claude-plugin/plugin.json` `mcpServers` | `node ${CLAUDE_PLUGIN_ROOT}/bundle/server.mjs` | `mcp__plugin_intent-outreach_intent-outreach__<tool>` |
-| Inside a checkout of this repo | root `.mcp.json` (project scope) | `node bundle/server.mjs` (relative to the repo root) | `mcp__intent-outreach__<tool>` |
-
-The skills and agents allowlist both tool-name forms. Neither entry has an `env` block: a stdio server
-inherits your shell environment, so set provider keys in the environment Claude Code starts from (or in the
-local secrets file).
-
-`save_run` applies the same compliance chain as the CLI: suppression list, pack gate, draft guard and the
-CAN-SPAM footer. A duplicate run id is rejected unless the call passes `overwrite: true`. The footer comes
-from the `profile` argument, or from the profile named by `INTENT_OUTREACH_PROFILE`.
-
-### 2. Standalone CLI
+### From the terminal
 
 ```bash
-pnpm install --frozen-lockfile                    # only needed to develop/regenerate; the bundle is committed
+git clone https://github.com/jeremylongshore/intent-outreach.git && cd intent-outreach
+node bundle/cli.mjs connectors        # which data providers are configured
+node bundle/cli.mjs providers         # which models are available and approved
 node bundle/cli.mjs run --icp "B2B SaaS founders doing their own outbound" \
-                        --domains acme.com,globex.com --channel email --profile my-profile
-node bundle/cli.mjs connectors   # which connectors are configured
-node bundle/cli.mjs providers    # model providers + eval-gate status
-node bundle/cli.mjs suppress list
+  --domains acme.com,globex.com --profile tech-founder-cold-outreach
+node bundle/cli.mjs approvals pending # review what it drafted
 ```
 
-`bundle/cli.mjs` and `bundle/server.mjs` are committed, dependency-inlined builds (so the plugin runs
-on a fresh clone with no `node_modules`); regenerate them with `pnpm run bundle`.
+### Keys
 
-`run` options: `--icp` and `--domains` (required), `--profile <path|name>`, `--provider
-anthropic|openai|minimax|xai`, `--model`, `--channel email|linkedin`, `--min-score 0-100`, `--max-contacts 1-50`,
-`--buyer-titles "CTO,COO,VP Operations"` (ranks each lead's contacts buyers-first before drafting and aims
-Apollo reveals at them; overrides the profile's `filtering.contactTitles`), `--out <path>`, `--json`. Every flag is validated before anything is spent; a bad or unknown flag prints an
-error and exits with code **2** (runtime failures exit 1).
+Set only what you have; unset connectors are skipped.
 
-`--profile` takes a path to a Report Profile JSON file, or a name looked up in `./profiles`, then
-`$INTENT_OUTREACH_HOME/profiles`, then the bundled `profiles/`. The profile's channel, minimum score and
-tone become defaults; explicit flags win. Its `sender` block drives the CAN-SPAM footer (below).
+| Data provider | Env var | Good for |
+|---|---|---|
+| Apollo | `APOLLO_API_KEY` | Companies, people, email reveals |
+| Hunter | `HUNTER_API_KEY` | Email finding and verification |
+| People Data Labs | `PDL_API_KEY` | Person and company enrichment |
+| Exa | `EXA_API_KEY` | Web research context |
+| Crunchbase | `CRUNCHBASE_API_KEY` | Funding and investors |
+| LeadMagic | `LEADMAGIC_API_KEY` | Email finding |
+| Clay | `CLAY_API_KEY` + `CLAY_WEBHOOK_URL` | Push-only middleware |
+| Clearbit | `CLEARBIT_API_KEY` | Enrichment (legacy) |
+| ZoomInfo | `ZOOMINFO_JWT` | Enrichment (enterprise) |
+| Florida parcel roll | none | Owners of record (property campaigns) |
+| FEMA flood zones | none | Flood zone facts (property campaigns) |
 
-## MiniMax M3 from SOPS
+| Model | Env var | Default model |
+|---|---|---|
+| MiniMax (default) | `MINIMAX_API_KEY` | `MiniMax-M3` |
+| Claude | `ANTHROPIC_API_KEY` | `claude-sonnet-4-6` |
+| OpenAI | `OPENAI_API_KEY` | `gpt-4o` |
+| xAI | `XAI_API_KEY` | gated |
 
-MiniMax M3 is the default when its key is available; Grok/xAI is no longer
-auto-selected. The exact model/pack eval gate still applies. Use the existing
-SOPS/age file with `minimax.key` (default
-`~/.config/intentsolutions/api-providers.sops.json`):
+Turn off the keyless public-records connectors with `INTENT_OUTREACH_PUBLIC_RECORDS=0`.
 
-```sh
-python3 scripts/with-minimax.py --probe
-python3 scripts/with-minimax.py -- node bundle/cli.mjs providers
-python3 scripts/with-minimax.py -- node bundle/server.mjs
-```
+### Your sender identity and voice
 
-The launcher decrypts only in memory and passes the native MiniMax credential
-and OpenAI-compatible `LLM_*`, `JRIG_EVAL_API_KEY`, `JRIG_AGENT_API_KEY` variables
-to the explicit command. It fixes the endpoint to `https://api.minimax.io/v1`
-and model to `MiniMax-M3`; it never writes a plaintext token or invokes Grok.
-For J-Rig, use a case config with provider `minimax`, model and judgeModel
-`MiniMax-M3`, and that same base URL, then launch its `run-case.ts` through
-this wrapper. A probe establishes availability only; it is not an eval pass.
-
-## Sender identity and CAN-SPAM
-
-CAN-SPAM requires every commercial email to identify the sender, carry a valid postal address and offer a
-working opt-out. Intent Outreach never lets the model write those lines. Add a `sender` block to your
-Report Profile:
+Email drafts get a CAN-SPAM footer appended by code from a `sender` block in your Report Profile. Without one, nothing is invented: the draft is flagged `needsSenderIdentity` and won't pass `check-send`.
 
 ```json
 {
@@ -157,29 +219,8 @@ Report Profile:
     "name": "Jane Founder",
     "company": "Example Co LLC",
     "postalAddress": "123 Main St, Suite 4\nSpringfield, ST 00000",
-    "replyToEmail": "jane@example.com",
-    "optOutText": "Not interested? Reply \"unsubscribe\" and I won't contact you again.",
-    "optOutOnLinkedin": false
-  }
-}
-```
-
-`name`, `company` and `postalAddress` are required; the rest are optional.
-
-- **Email drafts:** after a draft passes validation, code appends a `--` signature-delimiter line, `Name, Company`, the
-  postal address, an optional `Reply-To:` line and the opt-out line. The default opt-out line is *Not the
-  right person or not interested? Reply "unsubscribe" and I won't contact you again.*
-- **No sender, or an incomplete one:** nothing is appended and nothing is invented. The message is flagged
-  `needsSenderIdentity: true` and the run records a `complianceWarnings` entry. Configure `sender` before
-  you send those drafts.
-- **LinkedIn drafts:** no postal footer. Set `optOutOnLinkedin: true` to append the opt-out sentence.
-
-## Voice rules
-
-Want drafts in your own voice? Add an optional `voice` block to your Report Profile:
-
-```json
-{
+    "replyToEmail": "jane@example.com"
+  },
   "voice": {
     "banDashes": true,
     "deniedPhrases": ["delve", "game-changer", "seamless"],
@@ -188,333 +229,139 @@ Want drafts in your own voice? Add an optional `voice` block to your Report Prof
 }
 ```
 
-- **`banDashes`:** rejects em and en dashes (and their HTML entities) and hyphens used as dashes
-  (`word - word`, `word--word`). Hyphenated words like `follow-up` are fine.
-- **`deniedPhrases`:** case-insensitive, whole-word, exact-phrase matches on subject, body and CTA
-  (`delve` does not match `delved`; list inflections you want banned).
-- **`notes`:** free-text guidance appended to the draft style override, like `tone`.
+Voice rules are enforced by the draft guard, not suggested to the model. Starter profiles live in [`profiles/`](profiles/000-INDEX.md); property campaigns also need `sender.licenses` for the license line.
 
-The rules are enforced in code by the draft guard on both the CLI/`runCampaign` path and MCP
-`save_run`. A violating draft lands in `rejectedDrafts` (for example `voice: em dash (body)`), never
-in `messages`. The CAN-SPAM footer is appended after the check, so it never trips it. See
-`profiles/operator-voice.example.json` and `profiles/000-INDEX.md`.
+## Reference
 
-## Suppression list (opt-outs)
+<details>
+<summary><strong>CLI commands</strong></summary>
 
-Everyone who asks not to be contacted goes on a local list that every run honors, ahead of any pack's
-own checks:
-
-```bash
-intent-outreach suppress add jane@acme.com --reason "replied unsubscribe"
-intent-outreach suppress add globex.com          # a domain also covers its subdomains
-intent-outreach suppress add "(251) 555-0100" --reason "replied STOP"   # phone, stored as E.164
-intent-outreach suppress add "12 Main St, Foley, AL 36535"             # mailing address
-intent-outreach suppress remove globex.com
-intent-outreach suppress list
-```
-
-(From a checkout, use `node bundle/cli.mjs suppress …`.) Matching ignores case and whitespace. A suppressed
-contact is recorded in the run's `blockedContacts` and never drafted. If `suppressions.jsonl` has a corrupt
-line, the run refuses to start rather than risk emailing someone who opted out.
-
-## Property campaigns (residential real estate)
-
-`property-run` drafts short letters to the owners of record of homes in the agent's market, with the
-`residential-re` pack:
-
-```bash
-intent-outreach property-run --icp "Listing agent for Perdido Key homes" --zips 32507 --profile ./agent.json
-intent-outreach property-run --icp "..." --parcels 12033:082S305005000002 --budget-credits 50
-```
-
-External CRM adapters can run `intent-outreach validate-run < run.json` to use the same
-schema and defaults as storage. It emits normalized JSON on success, exits 2 on invalid
-input, and opens no store or provider. Input is limited to 16 MiB. This validates structure;
-it does not approve drafts, establish consent, or authorize a send. Add `--with-retention`
-to receive `{version: 1, run, expiresAt}` using the engine's pack/vendor retention policy.
-Adapters must reject expired exports and honor that deadline on their retained copies;
-validation alone does not enforce retention in an external CRM.
-
-An ERPNext adapter can supply `--crm-context ./crm-context.json` to `property-run` and
-`check-send`. Validate the snapshot with `intent-outreach validate-crm-context < crm-context.json`.
-The strict version-1 shape is:
-
-```json
-{
-  "version": 1,
-  "source": "erpnext",
-  "generatedAt": "2026-10-06T12:00:00Z",
-  "expiresAt": "2026-10-06T12:15:00Z",
-  "suppressions": [{"kind": "phone", "value": "+12515550100"}],
-  "doNotResearch": [{"kind": "parcel", "value": "01003:EXAMPLE-APN"}]
-}
-```
-
-Generate fresh timestamps on each successful **complete** CRM pull; the maximum lifetime is
-15 minutes. Missing files, malformed identifiers, future timestamps and expired snapshots
-abort commands that supply the flag. Omission preserves standalone behavior. The adapter
-must require a fresh pull for each research/send operation; this flag does not automatically
-connect to ERPNext or cover monitor/inbound commands. Identifiers may be `parcel` (FIPS:APN),
-`party` (engine party key), `email`, `phone`, `address` (full mailing address), or `domain`.
-CRM suppressions add to local opt-outs and never clear them; research exclusions are separate.
-
-Named excluded parcels are skipped before discovery. Area queries must discover records
-before matching known owner/contact identities: excluded parcels and their unneeded owner
-records are then removed before enrichment, model calls and run storage. Research caching
-is disabled when a do-not-research list is present; existing cache files are not erased by
-this option. Co-owners and linked entities are considered. Unresolved identities cannot be
-matched by name. A stale snapshot during discovery or scoring stops further model work.
-Refresh CRM context for the final `check-send` too; an earlier draft is not proof of permission.
-The snapshot contains identifiers: keep temporary files private (0600) and delete after use.
-
-Both scoring and drafting models need a verified `residential-re` approval in
-`evals/supported.ts`. B2B approval does not qualify a model for this pack. The same
-requirement applies to monitor drafts and residential inbound replies. An unapproved
-selection stops with the command needed to qualify it; see [the eval gate](evals/README.md).
-`INTENT_OUTREACH_ALLOW_UNGATED=1` is an explicit override for local testing only.
-
-Public records come from free, keyless sources (`000-docs/035`): the Florida statewide parcel roll and
-FEMA flood zones. Every owner passes the suppression list and the pack's gate first: the service area,
-manual review for probate, divorce and pre-foreclosure, known active listings, government owners, and the
-license terms of the record (outreach must be explicitly allowed by the source). Drafts never mention the
-owner as a person (age, family, marital status...) or any distress (foreclosure, liens...). Your profile's
-`sender` needs `licenses` for the brokerage and license line on every letter. Nothing is mailed: every
-draft waits in the approval queue. Turn the public-records connectors off with
-`INTENT_OUTREACH_PUBLIC_RECORDS=0`.
-
-Coverage today: Florida (Escambia, Okaloosa) through the state roll. Baldwin County, AL is pending the
-owner's confirmation of the data terms with the Revenue Commission; Mobile County publishes no mailing
-address.
-
-## Approval queue
-
-Every saved draft waits for a person. Nothing passes the send-time check until someone approves that
-exact text; editing a draft afterwards voids the approval.
-
-```bash
-intent-outreach approvals pending                                  # each draft in full, with a digest
-intent-outreach approvals approve <runId> <contactKey> --digest <digest> [--note "..."]
-intent-outreach approvals reject  <runId> <contactKey> [--note "..."]
-```
-
-Decisions go to `$INTENT_OUTREACH_HOME/approvals.jsonl` (0600, append-only; a later decision on the same
-text supersedes an earlier one). In Claude Code the same queue is the `list_pending`, `approve` and
-`reject` MCP tools, which the skill calls only on your explicit word. Be clear about what that means: an
-MCP approval is agent-mediated. The server cannot prove a person read the draft; Claude Code's
-tool-permission prompt is the human checkpoint, and the ledger records such decisions as `by: "mcp"`. For
-a strictly human approval, use the CLI, which records your OS user.
-
-## Send-time check (for whatever sends)
-
-Intent Outreach drafts and never sends. Whatever does send (a dispatcher, a person) must check each
-message at the moment of sending, because a STOP, a revoked consent, quiet hours or a DNC result can
-arrive after drafting. In TypeScript call `checkSendable` / `assertSendable` from
-`pipeline_core/compliance/send.ts`; from any other language pipe JSON to the CLI:
-
-```bash
-intent-outreach check-send --profile ./my-profile.json < message.json   # exit 0 = sendable; anything else = do not send
-```
-
-Pass `runId` and `contactKey` with the message: it must match an approved draft exactly. It also checks
-the local suppression list, DNC status (phone channels need exactly `clean`), consent from the
-ledger you pass in (SMS needs written consent; any revocation voids every channel), the recipient-local
-phone window, the channel footer (the exact block for that channel must end the body, including the
-license line when the pack requires it), and data whose license restricts outreach. It prints every
-blocking reason as JSON. Exit 0 means sendable, 3 means not sendable, 2 means bad input; a dispatcher
-must treat **any non-zero exit** as "do not send".
-
-The phone window is deliberately conservative: **8am–8pm recipient-local, Monday–Saturday** (Texas from
-9am), a superset of the TCPA and the Gulf states' telephone-solicitation statutes as we understand them.
-Holidays are not modeled. An unknown or unlisted location is checked against every US time zone. This
-is engineering, not legal advice: have counsel review before automating SMS or calls.
-
-## Keys (bring your own)
-
-Set only the providers you want; unset connectors are skipped. Provider access, pricing, and quotas
-change independently, so use `/outreach-connectors` for the repository's current runtime notes and
-confirm commercial terms with the provider before a campaign.
-
-| Env var                             | Provider                                                 | Tier             |
-| ----------------------------------- | -------------------------------------------------------- | ---------------- |
-| `APOLLO_API_KEY`                    | Apollo.io — company, people, enrichment                  | registry: free   |
-| `HUNTER_API_KEY`                    | Hunter.io — email finding/verification                   | registry: free   |
-| `PDL_API_KEY`                       | People Data Labs — person/company enrichment             | registry: free   |
-| `EXA_API_KEY`                       | Exa — web research context                               | registry: free   |
-| `CRUNCHBASE_API_KEY`                | Crunchbase — funding/investors                           | paid             |
-| `LEADMAGIC_API_KEY`                 | LeadMagic — email finding                                | paid             |
-| `CLAY_API_KEY` + `CLAY_WEBHOOK_URL` | Clay — middleware (push-only)                            | paid             |
-| `CLEARBIT_API_KEY`                  | Clearbit — enrichment                                    | registry: legacy |
-| `ZOOMINFO_JWT`                      | ZoomInfo — enrichment                                    | enterprise       |
-| `ANTHROPIC_API_KEY`                 | Claude (explicit selection)                                   | —                |
-| `OPENAI_API_KEY`                    | OpenAI gpt-4o                                            | —                |
-| `MINIMAX_API_KEY`                   | MiniMax-M3 (OpenAI-compatible; keyed eval gate passed)   | —                |
-| `XAI_API_KEY`                       | Grok (adapter ready; gated until a keyed eval run passes) | —               |
-
-The anthropic and openai approvals in `evals/supported.ts` are legacy claims marked `verified: false`; they
-stay enabled and need a keyed re-run to become verified records. Running a model with no approval record
-under a supported provider prints a warning on stderr.
-
-Other settings:
-
-| Env var | Effect |
+| Command | What it does |
 |---|---|
-| `INTENT_OUTREACH_HOME` | Data directory (default `~/.intent-outreach`). Must be an absolute path. |
-| `INTENT_OUTREACH_SECRETS_FILE` | Local secrets JSON (default `$INTENT_OUTREACH_HOME/secrets.json`). Absolute path. |
-| `INTENT_OUTREACH_STORE_KEY_FILE` | Absolute path to the 32-byte run-store encryption key. Defaults to `<database>.key`; store and back it up separately from the database. |
-| `INTENT_OUTREACH_MODEL` | Override the model id for the chosen provider. |
-| `INTENT_OUTREACH_PROFILE` | Report Profile used by MCP `save_run` when the call doesn't pass one. |
-| `INTENT_OUTREACH_KEEP_RAW=1` | Allow full vendor payloads in explicit debug responses where supported. Never bypasses normalized B2B field allowlists or enables raw cache/run retention. |
-| `INTENT_OUTREACH_PROMPTS_DIR` | Load prompt files from another directory. |
-| `INTENT_OUTREACH_ALLOW_UNGATED=1` | Let a provider with no approved model run (local testing only). |
+| `run` | B2B campaign over company domains. Options include `--channel email\|linkedin`, `--min-score`, `--max-contacts`, `--buyer-titles`, `--budget-credits`, `--provider`, `--model`, `--score-provider`, `--json`. |
+| `property-run` | Letters to owners of record by `--zips` or `--parcels`, with the `residential-re` pack. |
+| `inbound --offer <text> < inquiry.json` | Draft the first reply to a website inquiry. |
+| `monitor add\|list\|check [--draft]` | Watch ZIPs or parcels and draft only what changed. |
+| `approvals pending\|approve\|reject` | The human approval queue. |
+| `suppress add\|remove\|list` | Opt-outs by email, domain (covers subdomains), phone or mailing address. |
+| `check-send < message.json` | Send-time verdict as JSON. Exit 0 sendable, 3 not sendable, 2 bad input. |
+| `connectors` / `providers` / `keys <ENV>` | What's configured, which models are approved, key variants and monthly quota use. |
+| `store migrate\|purge\|audit` | Import legacy JSONL, purge expired runs, verify the audit chain. |
+| `validate-run` / `validate-crm-context` | Validate a run or a CRM exclusion snapshot for an external adapter. |
 
-Provider/configuration empty values and literal `${...}` placeholders count as unset. The store key path must be a real absolute path; empty values are rejected.
+Every flag is validated before anything is spent. A bad flag exits with code 2; a runtime failure exits 1. Installed as a plugin or package, the binary is `intent-outreach`; from a checkout, use `node bundle/cli.mjs`.
 
-To drive a non-Anthropic model from inside Claude Code, point `ANTHROPIC_BASE_URL` at an LLM gateway
-(LiteLLM/Bifrost). See `000-docs/017-AT-DECR`.
+</details>
 
-## Where your data lives
+<details>
+<summary><strong>MCP tools</strong></summary>
 
-Everything is local, under `INTENT_OUTREACH_HOME` (default `~/.intent-outreach`):
+One stdio server, `intent-outreach`, registered by the plugin manifest and by the repo's `.mcp.json`:
+
+`list_connectors` · `research_domain` · `enrich_lead` · `save_run` · `list_runs` · `list_pending` · `approve` · `reject` · `suppress` · `underwrite`
+
+`save_run` applies the same chain as the CLI (suppression, pack gate, draft guard, footer, re-validation) to drafts written by the agent, and rejects a `contactKey` that matches no contact. The server has no `env` block: it inherits the environment Claude Code starts from.
+
+</details>
+
+<details>
+<summary><strong>Where your data lives</strong></summary>
+
+Everything is under `INTENT_OUTREACH_HOME` (default `~/.intent-outreach`). Directories are `0700`, files `0600`.
 
 | File | Contents |
 |---|---|
-| `runs.sqlite` | Encrypted validated runs, retention deadlines and an append-only audit of operations. |
-| `runs.sqlite.key` | Automatically created 32-byte master key (unless `INTENT_OUTREACH_STORE_KEY_FILE` is set). |
-| `runs.jsonl` | Legacy plaintext records, preserved during explicit migration. |
-| `suppressions.jsonl` | Your opt-out list. |
-| `secrets.json` | Optional local keys (a warning is printed if group/other can read it). |
-| `profiles/` | Optional Report Profiles you can name with `--profile`. |
+| `runs.sqlite` | Encrypted runs, retention deadlines and a hash-chained, append-only audit. |
+| `runs.sqlite.key` | The 32-byte key, created on first use. Back it up separately. Move it with `INTENT_OUTREACH_STORE_KEY_FILE` before first use. |
+| `suppressions.jsonl` | Your opt-out list. A corrupt line stops the run rather than risk contacting someone who opted out. |
+| `approvals.jsonl` | Approval decisions, append-only. |
+| `secrets.json` | Optional local keys. |
+| `profiles/` | Report Profiles you can name with `--profile`. |
 
-Run-store directories are created with mode **0700** and database/key files with **0600**.
-Existing database/key permissions are tightened on access. Runs are encrypted with AES-256-GCM
-before SQLite sees them; run IDs use keyed hashes. Each save and its audit event commit in one
-transaction. Reads authenticate and revalidate records, returning frozen values. Wrong keys,
-corruption and unsupported database versions fail closed.
+Runs are kept 365 days for B2B and 30 days for property packs, or less if a vendor's terms say so. Schedule `store purge` on machines that sit idle. Full details, including what the encryption does not protect against, are in [SECURITY.md](SECURITY.md).
 
-The key is generated automatically on first use. Set `INTENT_OUTREACH_STORE_KEY_FILE` **before
-first use** to keep it elsewhere. Back it up separately: losing it makes runs unrecoverable;
-changing the path does not rotate the key. An existing database with a missing key refuses to open.
-This protects a database disclosed without its key. It does not protect against someone who can
-read both, or a compromised running account. SQLite page metadata, counts, timestamps and encrypted
-payload lengths remain visible. This is application-level encryption, not SQLCipher.
+</details>
 
-Residential, commercial and unknown packs retain runs for **30 days**, B2B for **365 days**, measured
-from run creation. An earlier vendor `retentionDays` deadline expires the entire run; timestamps in
-the future cannot extend it. Overwrites cannot extend a stored deadline. Successful run reads/writes
-purge expired records; schedule `store purge` daily on machines that otherwise sit idle. These local
-minimization defaults do not grant permission to retain vendor data. Old payloads are replaced, while
-an audit keeps opaque identifiers, times, operation types and keyed integrity digests. Audit updates
-and deletes are blocked by SQLite triggers and an authenticated chain detects changes. An external
-trusted checkpoint would be needed to detect restoration of an entire older database backup.
+<details>
+<summary><strong>Settings</strong></summary>
 
-```bash
-# Required once if the default runs.jsonl already exists. Source stays untouched.
-node bundle/cli.mjs store migrate
-# Custom source/destination; --out now means an encrypted SQLite database.
-node bundle/cli.mjs store migrate --from /path/old.jsonl --out /path/runs.sqlite
-node bundle/cli.mjs store purge
-node bundle/cli.mjs store audit
-```
+| Env var | Effect |
+|---|---|
+| `INTENT_OUTREACH_HOME` | Data directory. Absolute path. |
+| `INTENT_OUTREACH_SECRETS_FILE` | Local secrets JSON. Absolute path. |
+| `INTENT_OUTREACH_STORE_KEY_FILE` | Where the run-store key lives. |
+| `INTENT_OUTREACH_MODEL` | Override the model for the chosen provider. |
+| `INTENT_OUTREACH_PROFILE` | Profile used by MCP `save_run` when a call doesn't name one. |
+| `INTENT_OUTREACH_PUBLIC_RECORDS=0` | Turn off the keyless public-records connectors. |
+| `INTENT_OUTREACH_KEEP_RAW=1` | Allow full vendor payloads in explicit debug responses. Never bypasses field allowlists. |
+| `INTENT_OUTREACH_PROMPTS_DIR` | Load prompt files from another directory. |
+| `INTENT_OUTREACH_ALLOW_UNGATED=1` | Run an unapproved model. Local testing only. |
 
-Migration validates every input line, imports the latest snapshot per ID into an empty database,
-and records expired runs without retaining their contents. Any invalid line aborts the import.
-Repeating an unchanged import is safe. The default store refuses to hide an unimported or changed
-legacy file. Review the import counts and inspect runs with `approvals pending` or MCP `list_runs`
-before removing the plaintext source according to your retention policy. Migration never removes
-it for you; old backups and exports need their own retention process. Restoring an older application
-requires its preserved JSONL records; older releases cannot read this encrypted database.
+Empty values and literal `${...}` placeholders count as unset.
 
-The built-in packs declare their normalized-data policy in code. `b2b-sdr` keeps business contacts
-and business enrichment fields, excluding the property-owner model. `residential-re` retains typed
-owner names, mailing addresses, contact points, DNC status and license/provenance records. Property
-attribute bags use an allowlist for parcel, value, listing and gate facts; a trusted custom pack can
-add fact keys through `piiPolicy.propertyAttributes`, but protected person fields stay excluded.
-The same property policy applies to property enrichment and monitors. Custom packs using the B2B
-campaign entrypoint must explicitly select `{ kind: "property-owner" }` to retain owner data.
+</details>
 
-Normalized B2B enrichment always uses the connector allowlists and recursively drops known personal
-fields, including with `KEEP_RAW=1`. MCP `save_run` also minimizes enrichment bags. This is a field
-policy, not a detector for personal information embedded in arbitrary prose. Explicit debug/raw
-responses and user-written messages still need appropriate handling; the legacy storage API does
-not retroactively rewrite previously saved records.
+<details>
+<summary><strong>For integrators: CRM context, run validation and contracts</strong></summary>
 
-Research caches include the policy and retention limit in their identity and reapply minimization
-on hits. Cache writes omit raw responses and expire at the earlier connector TTL, pack limit or
-vendor deadline. Access and `store purge` remove expired/corrupt cache files; caches written before
-this policy are discarded. Monitor snapshots expire at the earliest vendor deadline or 30 days,
-without extending the deadline as old facts are merged. Cleanup preserves monitor definitions and
-active checks. After expiry, a successful nonempty check establishes a new baseline without firing
-new-parcel events; a failed or empty check cannot establish that baseline. Schedule `store purge`
-for cleanup on idle machines. Its output includes run, cache-entry and snapshot removal counts.
+- **`check-send`** is the gate for any dispatcher. Pass the `runId` and `contactKey` with the message; it must match an approved draft exactly. TypeScript callers can use `checkSendable` / `assertSendable` from `pipeline_core/compliance/send.ts`.
+- **`validate-run < run.json`** validates and normalizes a run with the same schema as storage, without opening a store or calling a provider. `--with-retention` adds the expiry deadline an external CRM must honor.
+- **`--crm-context ./crm.json`** on `property-run` and `check-send` takes a fresh exclusion snapshot (version 1, at most 15 minutes old) with suppressions and do-not-research identifiers. CRM suppressions add to local opt-outs and never clear them. Validate it with `validate-crm-context`.
+- **[`contracts/`](contracts/README.md)** holds standalone TypeScript declarations generated from the engine's Zod schemas, for consumers that pin an engine commit.
 
-Encryption applies to the run store. Suppression/consent/approval ledgers, provider caches, monitor
-snapshots, explicit exports and delivery outputs have separate storage paths and are **not encrypted
-by this adapter**. See [SECURITY.md](SECURITY.md) for that boundary.
+</details>
 
-## Architecture (one screen)
+<details>
+<summary><strong>Architecture</strong></summary>
 
 ```text
-orchestrator skill  ─┐                     ┌─ list_connectors ──┐
-  → phase agents     ├─► Intent Outreach ──┤  research_domain    ├─► pipeline_core
-  (R→E→O, fixed)     │     MCP server      │  enrich_lead        │   (framework-free)
-standalone CLI ──────┘                     └─ save_run ──────────┘
-                                                                     │
-                                                                     ├─ connectors/ (registry; 9 adapters)
-  research() → enrich()  : deterministic, fixed connector order      ├─ providers.ts (Vercel AI SDK; eval-gated)
-  score() → draft()      : the ONLY LLM calls (structured output)    ├─ draft-guard.ts + compliance/ + footer.ts
-  gate → guard → footer  : suppression + pack gate, fail-closed      ├─ validator.ts (the gate: Validated<T> brand)
-  validate → save        : un-validated output can't be stored       └─ encrypted-store.ts (local SQLite; never hosted)
+/intent-outreach skill ─┐                       ┌─ list_connectors ─┐
+  → phase sub-agents    ├─► MCP server ─────────┤  research_domain   ├─► pipeline_core/
+standalone CLI ─────────┘   (mcp/server.ts)     │  enrich_lead       │   (framework-free)
+                                                └─ save_run ... ─────┘
 ```
 
-- **`pipeline_core/`** — the framework-free spine (CI-guarded against any Google/cloud import).
-- **`mcp/`** — one stdio MCP server (`server.ts`) with its handlers in `tools.ts`; a thin wrapper over
-  `pipeline_core`.
-- **`skills/intent-outreach/SKILL.md`** — the orchestrator skill; dispatches phase agents in fixed order.
-- **`skills/outreach-{connectors,research,profile}/`** — focused companion skills (the slash commands).
-- **`agents/`** — phase sub-agents (`outreach-researcher`, `outreach-enricher`, `outreach-drafter`).
-- **`hooks/`** — `SessionStart` connector-readiness hook.
-- **`prompts/`** — versioned prompt files. Each message records the exact prompt as `file@sha8`.
-- **`evals/`** — golden fixtures, scorers, the keyed eval harness and the per-model approval records.
-- **`profiles/`** — Report Profile schema and starters. The skill path automatically maps channel,
-  score threshold, contacts-per-lead, and style; renderer and delivery helpers are separate APIs.
+| Path | Role |
+|---|---|
+| `pipeline_core/` | The engine. Connectors, rule packs, compliance, the draft guard, the validator and the encrypted store. No cloud imports, CI-guarded. |
+| `mcp/` | The stdio MCP server; a thin wrapper over the engine. |
+| `skills/`, `agents/`, `hooks/` | The Claude Code plugin: the orchestrator skill, companion commands, phase sub-agents and a connector-status hook. |
+| `prompts/` | Versioned prompt files; every message records the prompt it used. |
+| `evals/` | Fixtures, scorers, the keyed eval harness and per-model approval records. |
+| `packages/deal-math` | Pure deal math in integer cents, used by `underwrite`. |
+
+To add a connector, a model provider or a rule pack, start with [CLAUDE.md](CLAUDE.md), which documents each extension point and the invariants CI enforces.
+
+</details>
 
 ## Develop
 
-Use pnpm 10.8.1 (pinned in `package.json`) and the [workspace conventions](packages/README.md).
-
 ```bash
 pnpm install --frozen-lockfile
-pnpm run typecheck      # tsc --noEmit
-pnpm test               # vitest
-pnpm run bundle         # rebuild bundle/ (what ships); commit the result
-pnpm run mcp            # run the MCP server on stdio (tsx)
-pnpm exec tsx evals/run.ts --offline   # free wiring check (CI); not a model-quality gate
-pnpm run evals          # keyed eval harness (needs ANTHROPIC_API_KEY, costs money)
+pnpm run typecheck
+pnpm test
+pnpm run bundle        # rebuild bundle/ after any engine change, and commit it
+pnpm exec tsx evals/run.ts --offline   # free wiring check; says nothing about model quality
 ```
 
-### Approving a model (the eval promote flow)
+Approving a model costs money and needs a real key: `pnpm run evals:promote --provider <name> --model <id> [--pack residential-re]`. A pass writes a result file and a `verified: true` record; commit both. See [evals/README.md](evals/README.md).
 
-A model is approved only by a passing keyed run: repeat ≥3, every fixture passing every run, with score
-bands, angle grounding and the product draft guard all checked.
+## Releases
 
-```bash
-export ANTHROPIC_API_KEY=...
-pnpm run evals:promote --provider anthropic --model claude-sonnet-5-5   # add --judge for an LLM judge
-```
+The latest tag is [v0.3.0](https://github.com/jeremylongshore/intent-outreach/releases/tag/v0.3.0) (2026-10-04). `main` is ahead of it: property campaigns, inbound replies, monitors, per-pack model approval and the encrypted store all landed after that tag. The plugin installs from `main`. See [CHANGELOG.md](CHANGELOG.md).
 
-On a pass it writes `evals/results/<date>-<provider>-<model>-<promptRef>.json` and marks the pair
-`verified: true` in `evals/supported.ts`; commit both. It never changes the default model; it prints the
-one-line `DEFAULT_MODEL` edit for you to make as a separate, reviewed change. Details: `evals/README.md`.
+<!-- intent-select-partner:start -->
+<p><a href="https://intentsolutions.io/"><img src="https://raw.githubusercontent.com/intent-solutions-io/.github/b82af5d3e7951d85e39ea9e65cc24ee8278722a7/assets/brand/claude-select-partner.svg" alt="Intent Solutions: Claude Partner Network Select Services Partner" width="300" height="95" /></a></p>
+
+Intent Solutions is a Claude Partner Network Select Services Partner.
+<!-- intent-select-partner:end -->
 
 ## License
 
-Intent Solutions Proprietary — see `LICENSE`.
-Built by Jeremy Longshore · intentsolutions.io
+Intent Solutions Proprietary. See [LICENSE](LICENSE).
 
-## Generated integration contracts
+---
 
-External TypeScript consumers can pin an engine commit and use the standalone declarations in
-[`contracts/`](contracts/README.md). `pnpm run contracts:generate` derives them from the canonical
-Zod output schemas; normal tests reject stale artifacts and typecheck proves both-way structural
-compatibility. These types cover runs, property/party/contact records, messages, consent and DNC.
-Runtime refinements and send eligibility still require the canonical engine validators.
+<p align="center">
+  Built by Jeremy Longshore · <a href="https://intentsolutions.io">intentsolutions.io</a>
+</p>
